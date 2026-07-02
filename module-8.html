@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 · Frameworks — Laravel</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:var(--red)}
+.mvc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--red);border-radius:12px;overflow:hidden;margin:22px 0}
+.mvc .cell{padding:20px;text-align:center;border-right:1px solid var(--line);transition:.2s;cursor:default}
+.mvc .cell:last-child{border-right:none}
+.mvc .cell:hover{background:rgba(255,148,146,.08)}
+.mvc .cell .big{font-family:var(--display);font-size:22px;font-weight:700;color:var(--red);margin-bottom:6px}
+.mvc .cell .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+.mvc .cell p{font-size:13px;color:var(--ink-dim);margin:0}
+@media(max-width:560px){.mvc{grid-template-columns:1fr}.mvc .cell{border-right:none;border-bottom:1px solid var(--line)}}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-family:var(--mono);font-size:13px;margin:20px 0;color:var(--ink-dim)}
+.flow .step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)}
+.flow .arr{color:var(--red)}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="index.html">← All modules</a>
+  <span class="crumb">08 / LARAVEL</span>
+</div></div>
+
+<section class="d-hero">
+  <div class="grid-bg"></div>
+  <div class="narrow">
+    <div class="d-num">MODULE 08 · LEVELING UP</div>
+    <h1>Frameworks — PHP &amp; Laravel</h1>
+    <p>Raw PHP works, but real apps need structure and speed. A framework gives you both. We're using <strong>Laravel</strong>, the most loved PHP framework — plus Git, hosting, and going live.</p>
+  </div>
+</section>
+
+<div class="content narrow">
+
+  <p class="big lead-accent">A <strong>framework</strong> is a well-organized starter kit: pre-built solutions for the things every web app needs — routing, database access, logins, security, forms — so you write less code and follow proven patterns.</p>
+
+  <h2>What is a framework, really?</h2>
+  <p>Without a framework, every developer builds logins, security, and database handling from scratch — slowly, and often with bugs. A framework provides those pieces, tested by thousands of developers, ready to use.</p>
+  <div class="box analogy"><div class="label">Think of it like</div><p style="margin:0">Building a car. Raw PHP = machining every bolt and wire yourself. A framework = a complete chassis with engine, wheels, and wiring already fitted — you focus on making <em>your</em> car special, not reinventing the engine.</p></div>
+
+  <h2>Why Laravel?</h2>
+  <div class="cards">
+    <div class="card"><div class="k">BEGINNER-KIND</div><h4>Elegant &amp; readable</h4><p>Laravel code reads almost like plain English. It's famous for developer happiness.</p></div>
+    <div class="card"><div class="k">BATTERIES INCLUDED</div><h4>Everything built in</h4><p>Auth, database, email, security, forms — all ready. Less glue code, more building.</p></div>
+    <div class="card"><div class="k">SAFE BY DEFAULT</div><h4>Security handled</h4><p>Auto-protects against the SQL injection / XSS attacks from Module 07.</p></div>
+    <div class="card"><div class="k">JOB-READY</div><h4>In demand</h4><p>One of the most sought-after backend skills. Massive community &amp; docs.</p></div>
+  </div>
+
+  <h2>MVC — how Laravel organizes everything</h2>
+  <p>Laravel splits your app into three clear roles. This <strong>MVC</strong> pattern keeps big projects sane:</p>
+  <div class="mvc">
+    <div class="cell"><div class="lbl">the data</div><div class="big">Model</div><p>Talks to the database. "A User has a name, email, password." One model per kind of data.</p></div>
+    <div class="cell"><div class="lbl">what you see</div><div class="big">View</div><p>The HTML page shown to the user. Built with Blade templates (below).</p></div>
+    <div class="cell"><div class="lbl">the logic</div><div class="big">Controller</div><p>The traffic cop. Takes a request, uses models to get data, picks a view to show.</p></div>
+  </div>
+  <div class="flow">
+    <span class="step">User visits URL</span><span class="arr">→</span>
+    <span class="step">Route</span><span class="arr">→</span>
+    <span class="step">Controller</span><span class="arr">→</span>
+    <span class="step">Model (DB)</span><span class="arr">→</span>
+    <span class="step">View</span><span class="arr">→</span>
+    <span class="step">page shown</span>
+  </div>
+
+  <h2>Routing — mapping URLs to code</h2>
+  <p>A <strong>route</strong> connects a web address to the code that should run. In Laravel it's beautifully simple:</p>
+  <div class="filename">routes/web.php</div>
+  <pre><span class="c-fn">Route</span>::<span class="c-fn">get</span>(<span class="c-str">'/about'</span>, <span class="c-kw">function</span> () {
+    <span class="c-kw">return</span> <span class="c-fn">view</span>(<span class="c-str">'about'</span>);  <span class="c-com">// show the about page</span>
+});
+
+<span class="c-fn">Route</span>::<span class="c-fn">get</span>(<span class="c-str">'/users'</span>, [<span class="c-var">UserController</span>::<span class="c-kw">class</span>, <span class="c-str">'index'</span>]);</pre>
+  <p>Visiting <code style="color:var(--red)">yoursite.com/about</code> now runs that code. Clean and obvious.</p>
+
+  <h2>Blade — Laravel's template engine</h2>
+  <p><strong>Blade</strong> lets you write HTML with simple, safe placeholders for dynamic data — cleaner than raw PHP-in-HTML, and it auto-escapes output (XSS protection, free):</p>
+  <div class="filename">resources/views/welcome.blade.php</div>
+  <pre><span class="c-tag">&lt;h1&gt;</span>Hello, {{ <span class="c-var">$name</span> }}!<span class="c-tag">&lt;/h1&gt;</span>
+
+<span class="c-tag">@foreach</span> (<span class="c-var">$posts</span> <span class="c-kw">as</span> <span class="c-var">$post</span>)
+  <span class="c-tag">&lt;p&gt;</span>{{ <span class="c-var">$post</span>->title }}<span class="c-tag">&lt;/p&gt;</span>
+<span class="c-tag">@endforeach</span></pre>
+
+  <h2>Eloquent — the database, in plain PHP</h2>
+  <p>Remember SQL from Module 07? <strong>Eloquent</strong> lets him talk to the database with readable PHP instead of raw queries:</p>
+  <pre><span class="c-com">// raw SQL:  SELECT * FROM users WHERE age > 18;</span>
+<span class="c-com">// Eloquent:</span>
+<span class="c-var">User</span>::<span class="c-fn">where</span>(<span class="c-str">'age'</span>, <span class="c-str">'>'</span>, <span class="c-num">18</span>)-><span class="c-fn">get</span>();
+
+<span class="c-com">// create a new user — one line:</span>
+<span class="c-var">User</span>::<span class="c-fn">create</span>([<span class="c-str">'name'</span> => <span class="c-str">'Alex'</span>, <span class="c-str">'age'</span> => <span class="c-num">16</span>]);</pre>
+  <div class="box"><div class="label">Why this is great for a beginner</div><p style="margin:0">He gets database power without wrestling raw SQL syntax, and it's automatically safe from injection attacks. He can still drop to SQL when needed.</p></div>
+
+  <h2>Getting a Laravel app running</h2>
+  <p>Thanks to Composer (Module 07), starting a project is a couple of commands:</p>
+  <pre><span class="c-com"># create a new Laravel app</span>
+composer create-project laravel/laravel mysite
+
+<span class="c-com"># start the local server</span>
+<span class="c-kw">cd</span> mysite
+php artisan serve   <span class="c-com"># → visit http://localhost:8000</span></pre>
+  <p><code style="color:var(--red)">artisan</code> is Laravel's command-line assistant — it generates code, runs database migrations, and more.</p>
+
+  <div class="section-head" style="margin-top:44px"><h2 style="font-size:15px">The professional toolkit</h2><div class="line"></div></div>
+  <p>The final pieces every real developer uses, whatever the language:</p>
+
+  <h2>Git &amp; GitHub — save points &amp; collaboration</h2>
+  <p><strong>Git</strong> tracks every change to your code, so you can undo mistakes, see history, and work with others without overwriting each other. <strong>GitHub</strong> stores your Git projects online — it's also a portfolio employers look at.</p>
+  <pre><span class="c-fn">git</span> add .                        <span class="c-com"># stage changes</span>
+<span class="c-fn">git</span> commit -m <span class="c-str">"Add login page"</span>   <span class="c-com"># save a checkpoint</span>
+<span class="c-fn">git</span> push                         <span class="c-com"># upload to GitHub</span></pre>
+  <div class="box analogy"><div class="label">Think of it like</div><p style="margin:0">Save points in a video game — but for code. Mess up? Load an earlier save. Working with a friend? Everyone keeps their own progress and merges it together. <strong>Teach this early and use it constantly.</strong></p></div>
+
+  <h2>The developer's daily tools</h2>
+  <div class="cards">
+    <div class="card"><div class="k">WRITE CODE</div><h4>VS Code</h4><p>The most popular free code editor. Syntax highlighting, extensions, built-in terminal.</p></div>
+    <div class="card"><div class="k">RUN COMMANDS</div><h4>Terminal</h4><p>The command line — how you run Composer, Artisan, Git. Scary at first, essential forever.</p></div>
+    <div class="card"><div class="k">DEBUG</div><h4>Browser DevTools</h4><p>Press F12. Inspect HTML/CSS, see errors, test — the frontend developer's x-ray goggles.</p></div>
+    <div class="card"><div class="k">LOCAL SERVER</div><h4>Herd / Laragon</h4><p>Tools that run PHP + database on his computer so he can build before going live.</p></div>
+  </div>
+
+  <h2>Going live — hosting &amp; deployment</h2>
+  <p>Everything so far runs on <em>his</em> computer (<code>localhost</code>). To share it with the world, the app must live on a <strong>server</strong> that's always online — that's <strong>hosting</strong>, and putting it there is <strong>deployment</strong>.</p>
+  <ul>
+    <li><strong>Domain name</strong> — buy a real address (like <code>alexbuilds.com</code>) and point it at your server via DNS (Module 02!)</li>
+    <li><strong>Hosting</strong> — a server to run the app. Laravel-friendly options: Laravel Cloud, Forge, DigitalOcean, or shared PHP hosts</li>
+    <li><strong>Deploy</strong> — push code (via Git!) to the server, run migrations, and it's live</li>
+    <li><strong>HTTPS</strong> — enable the free SSL certificate so it's secure (Module 03)</li>
+  </ul>
+  <div class="box"><div class="label">Full circle</div><p style="margin:0">Notice how it all connects: a <strong>domain</strong> resolved by <strong>DNS</strong> → over <strong>HTTPS</strong> → to a <strong>server</strong> running his <strong>Laravel</strong> app → querying a <strong>database</strong> → returning <strong>HTML/CSS/JS</strong> to the browser. Every module was a piece of this one picture.</p></div>
+
+  <h2>How to keep learning</h2>
+  <ul>
+    <li><strong>Read the docs</strong> — Laravel's official documentation is famously excellent</li>
+    <li><strong>Build real projects</strong> — a blog, a to-do app, a small shop. Projects teach more than tutorials</li>
+    <li><strong>Get comfortable debugging</strong> — reading error messages is a core skill, not a failure</li>
+    <li><strong>Use Laracasts &amp; the community</strong> — huge, friendly, beginner-welcoming</li>
+  </ul>
+
+  <div class="box analogy"><div class="label">Final outcome</div><p style="margin:0">He can now build and ship a real, database-backed, secure web application with PHP &amp; Laravel — and understands every layer beneath it, from the CPU to the DNS lookup to the HTTP response. That's a genuine web developer's foundation. 🎓</p></div>
+
+</div>
+
+<div class="narrow"><div class="pager">
+  <a href="module-7.html"><div class="dir">← Previous</div><div class="name">07 · Languages &amp; PHP</div></a>
+  <a class="next" href="index.html"><div class="dir">Done →</div><div class="name">Back to all modules</div></a>
+</div></div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.box,.cards,.mvc,.flow').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · The Network</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:var(--cyan)}
+.osi{display:flex;flex-direction:column;gap:6px;margin:22px 0}
+.osi .layer{border:1px solid var(--line);border-radius:8px;padding:14px 18px;background:var(--panel);display:flex;align-items:center;gap:16px;cursor:pointer;transition:.2s}
+.osi .layer:hover{border-color:var(--cyan);transform:translateX(6px)}
+.osi .layer .ln{font-family:var(--mono);font-weight:700;color:var(--cyan);font-size:18px;flex:0 0 30px}
+.osi .layer .nm{font-family:var(--display);font-weight:600;font-size:16px;flex:0 0 130px}
+.osi .layer .ds{font-size:14px;color:var(--ink-dim)}
+@media(max-width:560px){.osi .layer{flex-wrap:wrap;gap:6px}.osi .layer .nm{flex:1}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="index.html">← All modules</a>
+  <span class="crumb">02 / THE NETWORK</span>
+</div></div>
+
+<section class="d-hero">
+  <div class="grid-bg"></div>
+  <div class="narrow">
+    <div class="d-num">MODULE 02</div>
+    <h1>The Network — How Computers Find Each Other</h1>
+    <p>The internet is just millions of computers passing messages. This module is the postal system behind it: addresses, phonebooks, and the rules for delivery.</p>
+  </div>
+</section>
+
+<div class="content narrow">
+
+  <p class="big lead-accent">The internet isn't a "cloud." It's real cables, wifi signals, and machines physically connected worldwide. When you load a site, your computer sends a message that travels through this web to another computer and back.</p>
+
+  <h2>Client &amp; Server — the core idea</h2>
+  <p>Almost everything on the web is this: one computer <strong>asks</strong>, another <strong>answers</strong>.</p>
+  <div class="vs">
+    <div class="side a"><h4>Client</h4><ul><li>The one that <strong>asks</strong></li><li>Your phone, laptop, browser</li><li>"Hey, send me google.com"</li></ul></div>
+    <div class="mid">⇄</div>
+    <div class="side b"><h4>Server</h4><ul><li>The one that <strong>answers</strong></li><li>A powerful always-on computer</li><li>"Here's the page you asked for"</li></ul></div>
+  </div>
+  <p>When he builds a Laravel app later, <strong>he's writing the server side</strong> — the part that answers requests.</p>
+
+  <h2>IP Address — every device's home address</h2>
+  <p>For a message to reach the right computer, that computer needs an address. That's an <strong>IP address</strong>, like <code style="color:var(--cyan)">142.250.190.78</code>. Every device online has one.</p>
+  <div class="cards">
+    <div class="card"><div class="k">THE OLD ONE</div><h4>IPv4</h4><p>Looks like <code>192.168.1.1</code>. About 4 billion addresses — we ran out.</p></div>
+    <div class="card"><div class="k">THE NEW ONE</div><h4>IPv6</h4><p>Longer, like <code>2001:0db8::7334</code>. Practically unlimited addresses.</p></div>
+  </div>
+
+  <h2>DNS — the internet's phonebook</h2>
+  <p>Nobody wants to memorize <code style="color:var(--cyan)">142.250.190.78</code>. So we use names like <code style="color:var(--cyan)">google.com</code>. <strong>DNS (Domain Name System)</strong> is the service that translates the name into the number, automatically, every time.</p>
+
+  <div class="demo">
+    <div class="demo-label">Watch a DNS lookup happen</div>
+    <div id="dnsStage" style="font-family:var(--mono);font-size:14px;line-height:2;min-height:140px"></div>
+    <button class="btn" id="dnsGo">Look up "google.com" →</button>
+  </div>
+
+  <div class="box analogy">
+    <div class="label">Think of it like</div>
+    <p style="margin:0">You want to call "Pizza Palace" but your phone needs a number. DNS is the contacts app: you type the name, it finds the number, and dials it — you never see the digits.</p>
+  </div>
+
+  <h2>The 7 OSI Layers</h2>
+  <p>How does a message actually get from one computer to another? Engineers split the whole journey into <strong>7 layers</strong>, each with one job. A message goes <em>down</em> the layers on the sender's side, across the wire, then <em>up</em> the layers on the receiver's side. <strong>Tap each layer:</strong></p>
+
+  <div class="osi" id="osi">
+    <div class="layer" data-d="What you actually see & use — your browser, the website itself. (HTTP lives here.)"><span class="ln">7</span><span class="nm">Application</span><span class="ds">The apps you use — browsers, websites, email</span></div>
+    <div class="layer" data-d="Translates & encrypts data so both sides understand it. HTTPS encryption happens around here."><span class="ln">6</span><span class="nm">Presentation</span><span class="ds">Formatting &amp; encryption of the data</span></div>
+    <div class="layer" data-d="Opens, manages and closes the conversation between two computers."><span class="ln">5</span><span class="nm">Session</span><span class="ds">Starts &amp; keeps the conversation going</span></div>
+    <div class="layer" data-d="Breaks data into packets and makes sure they all arrive, in order. (TCP lives here.)"><span class="ln">4</span><span class="nm">Transport</span><span class="ds">Splits data into packets, ensures delivery (TCP)</span></div>
+    <div class="layer" data-d="Figures out the best route across the internet using IP addresses."><span class="ln">3</span><span class="nm">Network</span><span class="ds">Routing &amp; IP addresses — finds the path</span></div>
+    <div class="layer" data-d="Handles the direct link between two nearby devices (e.g. your laptop and router)."><span class="ln">2</span><span class="nm">Data Link</span><span class="ds">Device-to-device on the same local network</span></div>
+    <div class="layer" data-d="The actual physical stuff — cables, wifi radio waves, electric signals."><span class="ln">1</span><span class="nm">Physical</span><span class="ds">Cables, wifi, the raw electric/light signals</span></div>
+  </div>
+  <div class="box" id="osiInfo" style="border-color:var(--cyan)"><div class="label">Tap a layer above</div><p style="margin:0">Each layer only talks to the ones directly above and below it. You'll mostly work at Layer 7 (the app) — but knowing the stack exists explains a lot of "why is my site slow / not connecting" moments.</p></div>
+
+  <div class="box analogy">
+    <div class="label">OSI = sending a letter</div>
+    <p style="margin:0">You write a letter (App), put it in an envelope (Presentation), address it (Network), the post office splits a big shipment into trucks (Transport/packets), drives the roads (Physical), and the recipient opens it in reverse order. Same idea, for data.</p>
+  </div>
+
+  <h2>Two more terms he'll hear constantly</h2>
+  <div class="cards">
+    <div class="card"><div class="k">SMALL CHUNKS</div><h4>Packets</h4><p>Big data is chopped into small numbered pieces, sent separately, and reassembled on arrival. If one gets lost, only that piece is resent.</p></div>
+    <div class="card"><div class="k">DOORS ON A COMPUTER</div><h4>Ports</h4><p>One computer runs many services. Ports (like :80, :443) are numbered doors so the right message reaches the right service.</p></div>
+  </div>
+
+  <div class="box">
+    <div class="label">Outcome</div>
+    <p style="margin:0">He can now trace what happens when you type a URL and hit enter: DNS finds the IP → a request travels down the OSI stack as packets → reaches the server on a specific port → the answer comes back. Next module: what that request/answer actually looks like.</p>
+  </div>
+
+</div>
+
+<div class="narrow"><div class="pager">
+  <a href="module-1.html"><div class="dir">← Previous</div><div class="name">01 · The Machine</div></a>
+  <a class="next" href="module-3.html"><div class="dir">Next up →</div><div class="name">03 · The Web</div></a>
+</div></div>
+
+<script>
+// DNS animation
+const stage=document.getElementById('dnsStage'),go=document.getElementById('dnsGo');
+const steps=[
+  ['You','type <span style="color:var(--cyan)">google.com</span> in the browser'],
+  ['Browser','"I don\'t know that number… asking DNS"'],
+  ['DNS','searching the phonebook…'],
+  ['DNS','found it! <span style="color:var(--green)">142.250.190.78</span>'],
+  ['Browser','connecting to <span style="color:var(--green)">142.250.190.78</span> ✓'],
+  ['✓ Done','page starts loading']
+];
+go.addEventListener('click',()=>{
+  stage.innerHTML='';go.disabled=true;go.style.opacity=.5;
+  steps.forEach((s,i)=>setTimeout(()=>{
+    const d=document.createElement('div');
+    d.style.opacity=0;d.style.transform='translateX(-10px)';d.style.transition='.4s';
+    d.innerHTML=`<span style="color:var(--cyan);font-weight:700">${s[0]}</span> <span style="color:#6b7684">›</span> ${s[1]}`;
+    stage.appendChild(d);
+    requestAnimationFrame(()=>{d.style.opacity=1;d.style.transform='none'});
+    if(i===steps.length-1){go.disabled=false;go.style.opacity=1;go.textContent='Run it again →'}
+  },i*700));
+});
+// OSI interactivity
+const info=document.getElementById('osiInfo');
+document.querySelectorAll('#osi .layer').forEach(l=>l.addEventListener('click',()=>{
+  document.querySelectorAll('#osi .layer').forEach(x=>x.style.borderColor='');
+  l.style.borderColor='var(--cyan)';
+  info.querySelector('.label').textContent='Layer '+l.querySelector('.ln').textContent+' · '+l.querySelector('.nm').textContent;
+  info.querySelector('p').textContent=l.dataset.d;
+}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.box,.vs,.cards,.demo,.osi').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

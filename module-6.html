@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 · JavaScript — Interactivity</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:var(--violet)}
+.counter{text-align:center;padding:10px 0}
+.counter .num{font-family:var(--mono);font-size:56px;font-weight:700;color:var(--violet);transition:.15s}
+.counter .num.bump{transform:scale(1.25)}
+.counter .row{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.todo input{margin-bottom:12px}
+.todo ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.todo li{background:#0a0d12;border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:14px}
+.todo li.done span{text-decoration:line-through;color:#6b7684}
+.todo li button{background:none;border:none;color:var(--red);cursor:pointer;font-family:var(--mono)}
+.todo li .txt{cursor:pointer;flex:1}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="index.html">← All modules</a>
+  <span class="crumb">06 / JAVASCRIPT</span>
+</div></div>
+
+<section class="d-hero">
+  <div class="grid-bg"></div>
+  <div class="narrow">
+    <div class="d-num">MODULE 06</div>
+    <h1>JavaScript — Making Pages Do Things</h1>
+    <p>HTML is structure, CSS is style, <strong>JavaScript is behavior</strong>. Clicks, popups, live updates, games — this is the language that makes a page react.</p>
+  </div>
+</section>
+
+<div class="content narrow">
+
+  <p class="big lead-accent">This is his first taste of real <strong>programming</strong> — logic, decisions, and data. Everything before was describing a page; now the page can think and respond.</p>
+
+  <div class="box analogy"><div class="label">The house analogy, completed</div><p style="margin:0"><strong>HTML</strong> = the rooms and walls. <strong>CSS</strong> = the paint and furniture. <strong>JavaScript</strong> = the electricity — light switches, the doorbell, the thermostat. It makes the house <em>interactive</em>.</p></div>
+
+  <h2>Variables — storing information</h2>
+  <p>A variable is a labeled box that holds a value:</p>
+  <pre><span class="c-kw">let</span> <span class="c-var">name</span> = <span class="c-str">"Alex"</span>;      <span class="c-com">// text (a string)</span>
+<span class="c-kw">let</span> <span class="c-var">age</span> = <span class="c-num">16</span>;           <span class="c-com">// a number</span>
+<span class="c-kw">let</span> <span class="c-var">isStudent</span> = <span class="c-kw">true</span>;  <span class="c-com">// true/false (boolean)</span></pre>
+
+  <h2>Logic &amp; flow — making decisions</h2>
+  <p><strong>if/else</strong> runs different code depending on a condition:</p>
+  <pre><span class="c-kw">if</span> (age &gt;= <span class="c-num">18</span>) {
+  <span class="c-fn">console</span>.<span class="c-fn">log</span>(<span class="c-str">"You can vote"</span>);
+} <span class="c-kw">else</span> {
+  <span class="c-fn">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Not yet!"</span>);
+}</pre>
+  <p><strong>Loops</strong> repeat code without copy-pasting:</p>
+  <pre><span class="c-com">// print 1 through 5</span>
+<span class="c-kw">for</span> (<span class="c-kw">let</span> i = <span class="c-num">1</span>; i &lt;= <span class="c-num">5</span>; i++) {
+  <span class="c-fn">console</span>.<span class="c-fn">log</span>(i);
+}</pre>
+
+  <h2>Functions — reusable blocks</h2>
+  <p>A function is a named recipe you can run anytime, with different inputs:</p>
+  <pre><span class="c-kw">function</span> <span class="c-fn">greet</span>(<span class="c-var">name</span>) {
+  <span class="c-kw">return</span> <span class="c-str">"Hi, "</span> + name + <span class="c-str">"!"</span>;
+}
+<span class="c-fn">greet</span>(<span class="c-str">"Sam"</span>);  <span class="c-com">// → "Hi, Sam!"</span></pre>
+
+  <h2>Arrays &amp; objects — organizing data</h2>
+  <div class="cards">
+    <div class="card"><div class="k">A LIST</div><h4>Array</h4><pre style="margin:8px 0 0;font-size:12px;padding:12px"><span class="c-kw">let</span> fruits = [<span class="c-str">"apple"</span>,<span class="c-str">"pear"</span>];</pre></div>
+    <div class="card"><div class="k">LABELED DATA</div><h4>Object</h4><pre style="margin:8px 0 0;font-size:12px;padding:12px"><span class="c-kw">let</span> user = {name:<span class="c-str">"Al"</span>,age:<span class="c-num">16</span>};</pre></div>
+  </div>
+
+  <h2>The DOM — JS controlling the page</h2>
+  <p>The <strong>DOM (Document Object Model)</strong> is JavaScript's live connection to the HTML. Through it, JS can read, change, add, or remove anything on the page — instantly, without reloading.</p>
+  <pre><span class="c-com">// find a heading and change its text</span>
+<span class="c-fn">document</span>.<span class="c-fn">querySelector</span>(<span class="c-str">"h1"</span>).textContent = <span class="c-str">"Changed!"</span>;</pre>
+
+  <h2>Events — responding to the user</h2>
+  <p>An <strong>event</strong> is something the user does: a click, a keypress, a scroll. JS "listens" and runs code in response. This is the heart of interactivity.</p>
+
+  <div class="demo">
+    <div class="demo-label">A click counter — real JS running right now</div>
+    <div class="counter">
+      <div class="num" id="cnum">0</div>
+      <div class="row">
+        <button class="btn" id="cplus">+1 click</button>
+        <button class="btn ghost" id="creset">reset</button>
+      </div>
+    </div>
+    <pre style="margin:16px 0 0"><span class="c-kw">let</span> count = <span class="c-num">0</span>;
+button.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</span>, () =&gt; {
+  count++;
+  display.textContent = count;
+});</pre>
+  </div>
+
+  <div class="demo">
+    <div class="demo-label">A working to-do list — arrays + DOM + events together</div>
+    <div class="todo">
+      <input class="input" id="todoIn" type="text" placeholder="Type a task, press Enter…">
+      <ul id="todoList"></ul>
+    </div>
+    <p style="color:var(--ink-dim);font-family:var(--mono);font-size:12px;margin:14px 0 0">Add tasks, click text to complete, × to delete. This tiny app uses everything above.</p>
+  </div>
+
+  <h2>Fetching data (a peek ahead)</h2>
+  <p>JS can ask a server for data <em>while the page stays open</em> — this is how feeds refresh without reloading. It talks to <strong>APIs</strong> (Module 07) over HTTP:</p>
+  <pre><span class="c-kw">const</span> res = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(<span class="c-str">"/api/weather"</span>);
+<span class="c-kw">const</span> data = <span class="c-kw">await</span> res.<span class="c-fn">json</span>();</pre>
+
+  <div class="box"><div class="label">Where JS fits vs PHP</div><p style="margin:0">JavaScript runs in the <strong>browser</strong> (frontend) — instant reactions on screen. <strong>PHP</strong> runs on the <strong>server</strong> (backend) — databases, logins, saving data. Real apps use both. That's exactly where we go next.</p></div>
+
+  <div class="box analogy"><div class="label">Project</div><p style="margin:0">Have him build a real <strong>interactive mini-app</strong>: a quiz, a to-do list, or a simple guessing game. Nothing teaches JS like making something that responds to <em>him</em>.</p></div>
+
+</div>
+
+<div class="narrow"><div class="pager">
+  <a href="module-5.html"><div class="dir">← Previous</div><div class="name">05 · CSS</div></a>
+  <a class="next" href="module-7.html"><div class="dir">Next up →</div><div class="name">07 · Languages &amp; PHP</div></a>
+</div></div>
+
+<script>
+// counter
+let count=0;const cn=document.getElementById('cnum');
+document.getElementById('cplus').onclick=()=>{count++;cn.textContent=count;cn.classList.add('bump');setTimeout(()=>cn.classList.remove('bump'),150)};
+document.getElementById('creset').onclick=()=>{count=0;cn.textContent=0};
+// todo
+const tin=document.getElementById('todoIn'),tlist=document.getElementById('todoList');let todos=[];
+function drawTodos(){
+  tlist.innerHTML='';
+  todos.forEach((t,i)=>{
+    const li=document.createElement('li');if(t.done)li.className='done';
+    li.innerHTML=`<span class="txt">${t.text}</span><button>×</button>`;
+    li.querySelector('.txt').onclick=()=>{todos[i].done=!todos[i].done;drawTodos()};
+    li.querySelector('button').onclick=()=>{todos.splice(i,1);drawTodos()};
+    tlist.appendChild(li);
+  });
+}
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&tin.value.trim()){todos.push({text:tin.value.trim(),done:false});tin.value='';drawTodos()}});
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.box,.cards,.demo').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

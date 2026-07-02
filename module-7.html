@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 · Programming Languages &amp; PHP</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:var(--php)}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.lang{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;transition:.2s;position:relative}
+.lang:hover{transform:translateY(-3px);border-color:var(--php)}
+.lang.php{border-color:var(--php);background:linear-gradient(180deg,rgba(136,146,191,.12),transparent)}
+.lang h4{font-family:var(--display);font-size:16px;margin-bottom:4px}
+.lang .use{font-family:var(--mono);font-size:11px;color:var(--php);margin-bottom:8px}
+.lang p{font-size:13px;color:var(--ink-dim);margin:0}
+.lang .star{position:absolute;top:12px;right:14px;font-size:11px;font-family:var(--mono);color:var(--php)}
+@media(max-width:640px){.langs{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.langs{grid-template-columns:1fr}}
+.php-live{border:1px solid var(--php);border-radius:12px;overflow:hidden;margin:22px 0}
+.php-live .code{background:#0a0d12;padding:18px;font-family:var(--mono);font-size:13.5px;line-height:1.7}
+.php-live .out{background:#161b22;border-top:1px solid var(--php);padding:14px 18px;font-family:var(--mono);font-size:13.5px;color:var(--green)}
+.php-live .out .label{font-size:10px;color:var(--ink-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="index.html">← All modules</a>
+  <span class="crumb">07 / LANGUAGES &amp; PHP</span>
+</div></div>
+
+<section class="d-hero">
+  <div class="grid-bg"></div>
+  <div class="narrow">
+    <div class="d-num">MODULE 07 · THE ENGINE ROOM</div>
+    <h1>Programming Languages &amp; the Backend</h1>
+    <p>Why we need a real programming language, how the popular ones compare, and a proper start with <strong>PHP</strong> — plus databases, package managers, APIs, and security.</p>
+  </div>
+</section>
+
+<div class="content narrow">
+
+  <p class="big lead-accent">HTML, CSS, and JavaScript run in the browser. But the browser can't safely store users, check passwords, or hold a database. For that you need a <strong>backend language running on the server</strong>. We're using <strong>PHP</strong>.</p>
+
+  <h2>Why do we even need a programming language?</h2>
+  <p>A backend language lets the server <em>think</em> before answering. Consider logging in:</p>
+  <ul>
+    <li>Take the email &amp; password the user submitted</li>
+    <li>Look up that user in the <strong>database</strong></li>
+    <li>Check the password is correct</li>
+    <li>Decide: let them in, or show an error</li>
+  </ul>
+  <p>None of that can be trusted to the browser (users can tamper with it). The server must do it — and a programming language is how we write that logic. It also does the heavy lifting: talking to databases, sending emails, processing payments, generating pages.</p>
+
+  <div class="box analogy"><div class="label">Frontend vs backend, one more time</div><p style="margin:0">Restaurant: the <strong>dining room</strong> (frontend — what customers see) vs the <strong>kitchen</strong> (backend — where food is actually made, ingredients stored, orders processed). PHP is the head chef in the kitchen.</p></div>
+
+  <h2>The popular languages, compared</h2>
+  <p>There's no single "best" language — each has a home turf. Here's the honest map:</p>
+  <div class="langs">
+    <div class="lang php"><span class="star">★ ours</span><h4>PHP</h4><div class="use">Web backends</div><p>Powers ~75% of the web (WordPress, Wikipedia, Facebook's roots). Easy to start, made for the web, huge hosting support. Laravel makes it modern &amp; enjoyable.</p></div>
+    <div class="lang"><h4>JavaScript</h4><div class="use">Frontend + backend</div><p>The only language that runs in browsers. With Node.js it also runs servers. He already knows it from Module 06.</p></div>
+    <div class="lang"><h4>Python</h4><div class="use">AI, data, backends</div><p>Clean and beginner-friendly. King of data science &amp; AI. Web frameworks: Django, Flask.</p></div>
+    <div class="lang"><h4>Java</h4><div class="use">Big enterprise, Android</div><p>Powers huge corporate systems &amp; Android apps. Verbose but rock-solid and fast.</p></div>
+    <div class="lang"><h4>C / C++</h4><div class="use">Systems, games</div><p>Low-level and blazing fast. Operating systems, game engines, hardware. Harder to learn.</p></div>
+    <div class="lang"><h4>SQL</h4><div class="use">Databases</div><p>Not general-purpose — its only job is talking to databases. Every backend dev learns it (see below).</p></div>
+  </div>
+  <div class="box"><div class="label">Why PHP for him</div><p style="margin:0">It's <strong>built specifically for the web</strong>, forgiving for beginners, runs on the cheapest hosting anywhere, and with <strong>Laravel</strong> (next module) it's a genuinely modern, in-demand skill. Fast path from "hello world" to a real website.</p></div>
+
+  <h2>PHP basics — it'll feel familiar</h2>
+  <p>Good news: after JavaScript, PHP's logic (variables, if/else, loops, functions) is the same idea. Main quirks: variables start with <code style="color:var(--amber)">$</code>, and code lives inside <code style="color:var(--red)">&lt;?php ?&gt;</code> tags.</p>
+
+  <div class="php-live">
+    <div class="code"><span class="c-tag">&lt;?php</span>
+  <span class="c-var">$name</span> = <span class="c-str">"Alex"</span>;
+  <span class="c-var">$age</span> = <span class="c-num">16</span>;
+
+  <span class="c-kw">if</span> (<span class="c-var">$age</span> &gt;= <span class="c-num">13</span>) {
+    <span class="c-kw">echo</span> <span class="c-str">"Welcome, </span><span class="c-var">$name</span><span class="c-str">!"</span>;
+  } <span class="c-kw">else</span> {
+    <span class="c-kw">echo</span> <span class="c-str">"Too young, sorry."</span>;
+  }
+<span class="c-tag">?&gt;</span></div>
+    <div class="out"><div class="label">server outputs → sent to browser</div>Welcome, Alex!</div>
+  </div>
+
+  <p>PHP's superpower: it can be <strong>mixed right into HTML</strong>. The server runs the PHP, replaces it with the result, and sends plain HTML to the browser:</p>
+  <pre><span class="c-tag">&lt;h1&gt;</span>Hello, <span class="c-tag">&lt;?php</span> <span class="c-kw">echo</span> <span class="c-var">$name</span>; <span class="c-tag">?&gt;</span>!<span class="c-tag">&lt;/h1&gt;</span>
+<span class="c-com">// browser receives:  &lt;h1&gt;Hello, Alex!&lt;/h1&gt;</span></pre>
+
+  <div class="box analogy"><div class="label">The key mental model</div><p style="margin:0">The browser <strong>never sees PHP</strong>. PHP runs on the server, does its work, and only the finished HTML is sent out. "View source" in a browser shows HTML, never the PHP behind it. That's why passwords &amp; logic stay safe on the server.</p></div>
+
+  <h2>Databases — where everything is stored</h2>
+  <p>When a site "remembers" users, posts, orders — that lives in a <strong>database</strong>: an organized, permanent store the backend reads from and writes to.</p>
+  <div class="vs">
+    <div class="side a"><h4>SQL (relational)</h4><ul><li>Data in <strong>tables</strong> (rows &amp; columns), like spreadsheets</li><li>MySQL, PostgreSQL, SQLite</li><li>Great when data is structured &amp; related</li><li><strong>What we'll use with Laravel</strong></li></ul></div>
+    <div class="mid">vs</div>
+    <div class="side b"><h4>NoSQL</h4><ul><li>Flexible, document-style data</li><li>MongoDB, Firebase</li><li>Great for loose or rapidly-changing data</li><li>Learn later if needed</li></ul></div>
+  </div>
+  <p><strong>SQL</strong> is the language for talking to relational databases. A taste:</p>
+  <pre><span class="c-com">-- get all users older than 18</span>
+<span class="c-kw">SELECT</span> * <span class="c-kw">FROM</span> users <span class="c-kw">WHERE</span> age <span class="c-kw">&gt;</span> <span class="c-num">18</span>;</pre>
+  <div class="box"><div class="label">Good news</div><p style="margin:0">Laravel's "Eloquent" (next module) lets him work with the database using clean PHP instead of raw SQL most of the time — but knowing basic SQL is still essential.</p></div>
+
+  <h2>Package managers — don't reinvent the wheel</h2>
+  <p>Nobody writes everything from scratch. Other developers have already built and shared tested code ("packages" / "libraries"). A <strong>package manager</strong> downloads and manages them for you.</p>
+  <div class="cards">
+    <div class="card"><div class="k">FOR PHP</div><h4>Composer</h4><p>The PHP package manager. One command pulls in tested libraries. Laravel itself is installed via Composer.</p><pre style="margin:8px 0 0;font-size:12px;padding:10px">composer require guzzlehttp/guzzle</pre></div>
+    <div class="card"><div class="k">FOR JAVASCRIPT</div><h4>npm</h4><p>The JS equivalent (he'll meet it for frontend tools). Same idea, different ecosystem.</p><pre style="margin:8px 0 0;font-size:12px;padding:10px">npm install axios</pre></div>
+  </div>
+  <div class="box analogy"><div class="label">Think of it like</div><p style="margin:0">Building a Lego set. Instead of molding every brick yourself, you order proven, ready-made pieces and snap them together. Composer is your Lego catalog for PHP.</p></div>
+
+  <h2>APIs — how programs talk to each other</h2>
+  <p>An <strong>API (Application Programming Interface)</strong> is a defined way for one program to request data or actions from another, usually over HTTP. It's how your app can show live weather, accept card payments, or log in with Google — without building those systems itself.</p>
+  <div class="php-live">
+    <div class="code"><span class="c-com">// your app asks a weather API:</span>
+GET https://api.weather.com/today?city=London
+
+<span class="c-com">// the API answers with data (JSON):</span>
+{ <span class="c-var">"city"</span>: <span class="c-str">"London"</span>, <span class="c-var">"temp"</span>: <span class="c-num">14</span>, <span class="c-var">"rain"</span>: <span class="c-kw">true</span> }</pre></div>
+    <div class="out"><div class="label">your PHP then uses that data</div>echo "It's 14°C in London, bring an umbrella ☔";</div>
+  </div>
+  <p><strong>JSON</strong> (that <code>{ }</code> format) is the universal language APIs use to exchange data — clean, readable, works everywhere. He'll build his own APIs in Laravel and consume others'.</p>
+  <div class="box analogy"><div class="label">Think of it like</div><p style="margin:0">A restaurant menu. You (one program) don't walk into the kitchen — you order from the menu (the API), and the kitchen sends back your dish (the data). The menu is the agreed contract between you and the kitchen.</p></div>
+
+  <h2>Security — the non-negotiable mindset</h2>
+  <p>The moment a site touches real users, security matters. The core lesson to drill early:</p>
+  <div class="box warn"><div class="label">Golden rule</div><p style="margin:0"><strong>Never trust user input.</strong> Anything a user can type, they can abuse. Always validate and clean it on the server before using it.</p></div>
+  <div class="cards">
+    <div class="card"><div class="k">ATTACK</div><h4>SQL injection</h4><p>Malicious input that hijacks your database queries. Prevented by never gluing raw input into SQL — Laravel does this safely for you.</p></div>
+    <div class="card"><div class="k">ATTACK</div><h4>XSS</h4><p>Injecting evil scripts into your page via input. Prevented by escaping output — again, Laravel handles this by default.</p></div>
+    <div class="card"><div class="k">MUST DO</div><h4>Hash passwords</h4><p>Never store passwords as plain text. Store a scrambled "hash." A leak then reveals nothing usable.</p></div>
+    <div class="card"><div class="k">MUST DO</div><h4>Always HTTPS</h4><p>Encrypt everything in transit (Module 03). Non-negotiable for logins &amp; payments.</p></div>
+  </div>
+  <div class="box"><div class="label">Reassuring truth</div><p style="margin:0">A big reason we use <strong>Laravel</strong> is that it handles most of these protections <em>automatically</em>. He'll learn the concepts here, and the framework enforces them so beginner mistakes don't become disasters.</p></div>
+
+  <div class="box analogy"><div class="label">Outcome</div><p style="margin:0">He understands why a backend language exists, can read and write basic PHP, knows what databases / package managers / APIs / security are, and is ready for the tool that ties it all together: <strong>Laravel</strong>.</p></div>
+
+</div>
+
+<div class="narrow"><div class="pager">
+  <a href="module-6.html"><div class="dir">← Previous</div><div class="name">06 · JavaScript</div></a>
+  <a class="next" href="module-8.html"><div class="dir">Next up →</div><div class="name">08 · Laravel</div></a>
+</div></div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.box,.vs,.cards,.langs,.php-live').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

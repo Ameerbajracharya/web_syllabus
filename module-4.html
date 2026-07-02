@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 · HTML — Structure</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:var(--amber)}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--amber);border-radius:12px;overflow:hidden;margin:24px 0}
+.live textarea{background:#0a0d12;border:none;color:var(--ink);font-family:var(--mono);font-size:13px;padding:18px;resize:vertical;min-height:220px;line-height:1.6}
+.live textarea:focus{outline:none}
+.live .preview{background:#fff;color:#111;padding:18px;overflow:auto;min-height:220px}
+.live .preview *{max-width:100%}
+@media(max-width:560px){.live{grid-template-columns:1fr}.live .preview{border-top:1px solid var(--amber)}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="index.html">← All modules</a>
+  <span class="crumb">04 / HTML</span>
+</div></div>
+
+<section class="d-hero">
+  <div class="grid-bg"></div>
+  <div class="narrow">
+    <div class="d-num">MODULE 04</div>
+    <h1>HTML — The Skeleton of Every Page</h1>
+    <p>Your first real code. HTML defines <em>what's on the page</em>: headings, paragraphs, images, links. If a webpage is a house, HTML is the frame.</p>
+  </div>
+</section>
+
+<div class="content narrow">
+
+  <p class="big lead-accent">HTML = <strong>HyperText Markup Language</strong>. It's not programming (no logic yet) — it's <em>labeling</em>. You wrap content in tags that say "this is a heading," "this is a link," "this is an image."</p>
+
+  <h2>How tags work</h2>
+  <p>An <strong>element</strong> is usually an opening tag, some content, and a closing tag. The closing tag has a slash.</p>
+  <pre><span class="c-tag">&lt;h1&gt;</span>Hello world<span class="c-tag">&lt;/h1&gt;</span>
+<span class="c-com">↑opening   ↑content   ↑closing</span></pre>
+  <p>Tags can also have <strong>attributes</strong> — extra info inside the opening tag:</p>
+  <pre><span class="c-tag">&lt;a</span> <span class="c-var">href</span>=<span class="c-str">"https://google.com"</span><span class="c-tag">&gt;</span>Click me<span class="c-tag">&lt;/a&gt;</span>
+<span class="c-com">↑ "a" = a link · href = where it goes</span></pre>
+
+  <h2>The skeleton of every HTML file</h2>
+  <p>Every page starts with the same bones:</p>
+  <div class="filename">index.html</div>
+  <pre><span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="c-tag">&lt;html&gt;</span>
+  <span class="c-tag">&lt;head&gt;</span>
+    <span class="c-com">&lt;!-- info about the page (title, etc) --&gt;</span>
+    <span class="c-tag">&lt;title&gt;</span>My Page<span class="c-tag">&lt;/title&gt;</span>
+  <span class="c-tag">&lt;/head&gt;</span>
+  <span class="c-tag">&lt;body&gt;</span>
+    <span class="c-com">&lt;!-- everything you SEE goes here --&gt;</span>
+    <span class="c-tag">&lt;h1&gt;</span>Hi!<span class="c-tag">&lt;/h1&gt;</span>
+  <span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></pre>
+  <ul>
+    <li><strong>&lt;head&gt;</strong> — behind-the-scenes info the visitor doesn't see directly</li>
+    <li><strong>&lt;body&gt;</strong> — all visible content lives here</li>
+  </ul>
+
+  <h2>Try it live — edit the code, watch it change</h2>
+  <div class="live">
+    <textarea id="editor" spellcheck="false"><h1>About Me</h1>
+<p>Hi, I'm learning <b>web dev</b>!</p>
+
+<h2>My favorites</h2>
+<ul>
+  <li>Football</li>
+  <li>Gaming</li>
+  <li>Coding</li>
+</ul>
+
+<a href="#">My blog →</a></textarea>
+    <div class="preview" id="preview"></div>
+  </div>
+  <p style="color:var(--ink-dim);font-family:var(--mono);font-size:13px">↑ Change anything on the left. The right updates instantly. This is exactly how writing HTML feels.</p>
+
+  <h2>The elements he'll use most</h2>
+  <div class="cards">
+    <div class="card"><div class="k">TEXT</div><h4>Headings &amp; paragraphs</h4><p><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> for titles (h1 biggest), <code>&lt;p&gt;</code> for paragraphs.</p></div>
+    <div class="card"><div class="k">LISTS</div><h4>Lists</h4><p><code>&lt;ul&gt;</code> bulleted, <code>&lt;ol&gt;</code> numbered, each item in <code>&lt;li&gt;</code>.</p></div>
+    <div class="card"><div class="k">LINKS</div><h4>Anchors</h4><p><code>&lt;a href="…"&gt;</code> — the "hyper" in hypertext. The whole web is links.</p></div>
+    <div class="card"><div class="k">MEDIA</div><h4>Images</h4><p><code>&lt;img src="…" alt="…"&gt;</code> — alt text describes it for accessibility.</p></div>
+  </div>
+
+  <h2>Forms — how users type things in</h2>
+  <p>Forms are how a site <em>receives</em> input: logins, searches, comments. Later, PHP/Laravel on the server will <em>process</em> what these forms send.</p>
+  <pre><span class="c-tag">&lt;form</span> <span class="c-var">method</span>=<span class="c-str">"POST"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-var">type</span>=<span class="c-str">"text"</span> <span class="c-var">placeholder</span>=<span class="c-str">"Your name"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-var">type</span>=<span class="c-str">"email"</span> <span class="c-var">placeholder</span>=<span class="c-str">"Email"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;button&gt;</span>Sign up<span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;/form&gt;</span></pre>
+
+  <h2>Semantic HTML — use the right tag for the job</h2>
+  <p>You <em>could</em> build everything with generic <code>&lt;div&gt;</code> boxes. But using meaningful tags — <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code> — tells browsers, screen readers, and Google what each part <em>means</em>.</p>
+  <div class="box"><div class="label">Why it matters</div><p style="margin:0"><strong>Accessibility</strong> (blind users' screen readers navigate by these) and <strong>SEO</strong> (Google ranks well-structured pages higher). Same look, far better under the hood.</p></div>
+
+  <div class="box analogy"><div class="label">First project</div><p style="margin:0">Have him build a simple <strong>personal profile page</strong> using only HTML — heading, photo, a short bio, a list of hobbies, and a link. Ugly is fine; CSS makes it pretty next module.</p></div>
+
+</div>
+
+<div class="narrow"><div class="pager">
+  <a href="module-3.html"><div class="dir">← Previous</div><div class="name">03 · The Web</div></a>
+  <a class="next" href="module-5.html"><div class="dir">Next up →</div><div class="name">05 · CSS</div></a>
+</div></div>
+
+<script>
+const ed=document.getElementById('editor'),pv=document.getElementById('preview');
+function upd(){pv.innerHTML=ed.value}
+ed.addEventListener('input',upd);upd();
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.box,.cards,.live').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>

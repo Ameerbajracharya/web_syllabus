@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · CSS — Design &amp; Layout</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:var(--pink)}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--pink);border-radius:12px;overflow:hidden;margin:24px 0}
+.live textarea{background:#0a0d12;border:none;color:var(--ink);font-family:var(--mono);font-size:13px;padding:18px;resize:vertical;min-height:240px;line-height:1.6}
+.live textarea:focus{outline:none}
+.live iframe{background:#fff;border:none;min-height:240px;width:100%}
+@media(max-width:560px){.live{grid-template-columns:1fr}.live iframe{border-top:1px solid var(--pink)}}
+/* box model demo */
+.bm-wrap{text-align:center;margin:18px 0}
+.bm{display:inline-block;background:rgba(255,180,84,.18);border:2px dashed var(--amber);transition:.2s}
+.bm .border{background:rgba(167,139,250,.25);border:2px solid var(--violet);transition:.2s}
+.bm .pad{background:rgba(79,214,190,.2);transition:.2s}
+.bm .content{background:var(--pink);color:#0e1116;font-family:var(--mono);font-weight:700;padding:14px 8px;font-size:13px}
+.bm-controls{display:grid;gap:14px;margin-top:20px}
+.bm-controls label{display:grid;grid-template-columns:90px 1fr 40px;gap:12px;align-items:center;font-family:var(--mono);font-size:13px}
+.bm-controls input[type=range]{width:100%}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="index.html">← All modules</a>
+  <span class="crumb">05 / CSS</span>
+</div></div>
+
+<section class="d-hero">
+  <div class="grid-bg"></div>
+  <div class="narrow">
+    <div class="d-num">MODULE 05</div>
+    <h1>CSS — Making It Look Good</h1>
+    <p>HTML gives structure; CSS gives style. Colors, spacing, fonts, layouts, and making one site work on every screen size. This is where pages start feeling real.</p>
+  </div>
+</section>
+
+<div class="content narrow">
+
+  <p class="big lead-accent">CSS = <strong>Cascading Style Sheets</strong>. You pick an element ("all headings"), then set properties ("make them blue, big, centered"). HTML = content. CSS = appearance.</p>
+
+  <h2>How CSS connects to HTML</h2>
+  <p>You write a <strong>selector</strong> (what to style), then <strong>properties</strong> and <strong>values</strong> inside braces:</p>
+  <pre><span class="c-fn">h1</span> {              <span class="c-com">/* selector: all h1 headings */</span>
+  <span class="c-var">color</span>: <span class="c-str">crimson</span>;   <span class="c-com">/* property: value */</span>
+  <span class="c-var">font-size</span>: <span class="c-num">40px</span>;
+  <span class="c-var">text-align</span>: <span class="c-str">center</span>;
+}</pre>
+  <p>Selectors can target tags (<code>p</code>), classes (<code>.btn</code>), or IDs (<code>#header</code>). Classes are the workhorse — reusable across many elements.</p>
+
+  <h2>The Box Model — the #1 thing to master</h2>
+  <p>Every element on a page is a rectangular <strong>box</strong> with four layers, from inside out: <strong>content → padding → border → margin</strong>. Get this and CSS layout stops being frustrating.</p>
+
+  <div class="demo">
+    <div class="demo-label">Drag the sliders — see each layer grow</div>
+    <div class="bm-wrap">
+      <div class="bm" id="bmMargin"><div class="border" id="bmBorder"><div class="pad" id="bmPad"><div class="content">CONTENT</div></div></div></div>
+    </div>
+    <div class="bm-controls">
+      <label>margin <input type="range" id="sMargin" min="0" max="30" value="16"><span id="vMargin">16</span></label>
+      <label>border <input type="range" id="sBorder" min="0" max="16" value="4"><span id="vBorder">4</span></label>
+      <label>padding <input type="range" id="sPad" min="0" max="40" value="16"><span id="vPad">16</span></label>
+    </div>
+  </div>
+  <ul>
+    <li><strong>Padding</strong> — space <em>inside</em> the box, between content and border</li>
+    <li><strong>Border</strong> — the edge line itself</li>
+    <li><strong>Margin</strong> — space <em>outside</em>, pushing other boxes away</li>
+  </ul>
+
+  <h2>Try live CSS — edit and watch</h2>
+  <div class="live">
+    <textarea id="cssEd" spellcheck="false">body { font-family: sans-serif; }
+
+h1 {
+  color: #e91e63;
+  text-align: center;
+}
+
+.card {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 5px solid #e91e63;
+}</textarea>
+    <iframe id="cssFrame"></iframe>
+  </div>
+  <p style="color:var(--ink-dim);font-family:var(--mono);font-size:13px">↑ Change a color or number, watch the card restyle instantly.</p>
+
+  <h2>Layout — Flexbox &amp; Grid</h2>
+  <p>The two modern tools for arranging boxes on a page. He'll use these constantly.</p>
+  <div class="vs">
+    <div class="side a"><h4>Flexbox</h4><ul><li>For <strong>one direction</strong> — a row or a column</li><li>Nav bars, button groups, centering</li><li><code>display: flex</code></li></ul></div>
+    <div class="mid">&amp;</div>
+    <div class="side b"><h4>Grid</h4><ul><li>For <strong>two directions</strong> — rows AND columns</li><li>Full page layouts, galleries</li><li><code>display: grid</code></li></ul></div>
+  </div>
+  <p style="color:var(--ink-dim)">Rule of thumb: content in a line → Flexbox. A true grid of rows and columns → Grid.</p>
+
+  <h2>Responsive design</h2>
+  <p>The same site must look right on a phone, tablet, and laptop. <strong>Media queries</strong> apply different styles at different screen widths:</p>
+  <pre><span class="c-com">/* on screens narrower than 600px: */</span>
+<span class="c-kw">@media</span> (max-width: <span class="c-num">600px</span>) {
+  .menu { <span class="c-var">flex-direction</span>: <span class="c-str">column</span>; }
+}</pre>
+  <div class="box"><div class="label">Mobile-first mindset</div><p style="margin:0">Most web traffic is phones. Design for the small screen first, then add layout for bigger screens. It's easier than shrinking a desktop design down.</p></div>
+
+  <h2>A touch of polish — transitions</h2>
+  <p>Smooth hover effects and simple animations make a site feel alive:</p>
+  <pre><span class="c-fn">.btn</span> {
+  <span class="c-var">transition</span>: <span class="c-num">0.2s</span>;
+}
+<span class="c-fn">.btn</span><span class="c-kw">:hover</span> {
+  <span class="c-var">transform</span>: <span class="c-fn">scale</span>(<span class="c-num">1.05</span>);  <span class="c-com">/* grows slightly */</span>
+}</pre>
+
+  <div class="box analogy"><div class="label">Project</div><p style="margin:0">Take the plain profile page from Module 04 and <strong>style it into something he'd actually show friends</strong> — nice fonts, colors, spacing, a card layout, and make it look good on his phone.</p></div>
+
+</div>
+
+<div class="narrow"><div class="pager">
+  <a href="module-4.html"><div class="dir">← Previous</div><div class="name">04 · HTML</div></a>
+  <a class="next" href="module-6.html"><div class="dir">Next up →</div><div class="name">06 · JavaScript</div></a>
+</div></div>
+
+<script>
+// box model
+function bm(){
+  const m=sMargin.value,b=sBorder.value,p=sPad.value;
+  bmMargin.style.padding=m+'px';bmBorder.style.borderWidth=b+'px';bmPad.style.padding=p+'px';
+  vMargin.textContent=m;vBorder.textContent=b;vPad.textContent=p;
+}
+['sMargin','sBorder','sPad'].forEach(id=>document.getElementById(id).addEventListener('input',bm));bm();
+// live css
+const cssEd=document.getElementById('cssEd'),frame=document.getElementById('cssFrame');
+function renderCss(){
+  const html=`<style>${cssEd.value}</style><h1>My Card</h1><div class="card"><h2>Hello!</h2><p>Edit the CSS on the left to restyle me.</p></div>`;
+  frame.srcdoc=html;
+}
+cssEd.addEventListener('input',renderCss);renderCss();
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.box,.vs,.demo,.live').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body>
+</html>
