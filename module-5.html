@@ -34,13 +34,27 @@
   <div class="narrow">
     <div class="d-num">MODULE 05</div>
     <h1>CSS — Making It Look Good</h1>
-    <p>HTML gives structure; CSS gives style. Colors, spacing, fonts, layouts, and making one site work on every screen size. This is where pages start feeling real.</p>
+    <p>HTML gives structure; CSS gives style. Colors, spacing, fonts, layouts, and making one site work on every screen. This is where your pages start feeling real.</p>
+    <div class="hero-chips">
+      <span class="chip">⏱ <b>~45 min</b></span>
+      <span class="chip">🧪 box-model sliders + <b>live CSS editor</b></span>
+      <span class="chip">🎨 mission: style your page</span>
+    </div>
   </div>
 </section>
 
 <div class="content narrow">
 
-  <p class="big lead-accent">CSS = <strong>Cascading Style Sheets</strong>. You pick an element ("all headings"), then set properties ("make them blue, big, centered"). HTML = content. CSS = appearance.</p>
+  <div class="goals">
+    <div class="label">After this module you can</div>
+    <ul>
+      <li>Write <strong>selectors, properties, values</strong> — the whole CSS grammar</li>
+      <li>Explain the <strong>box model</strong> (the #1 beginner unlock)</li>
+      <li>Choose between <strong>Flexbox and Grid</strong>, and make a page <strong>responsive</strong></li>
+    </ul>
+  </div>
+
+  <p class="big lead-accent">CSS = <strong>Cascading Style Sheets</strong>. You pick elements ("all headings"), then set properties ("make them blue, big, centered"). HTML = content. CSS = appearance.</p>
 
   <h2>How CSS connects to HTML</h2>
   <p>You write a <strong>selector</strong> (what to style), then <strong>properties</strong> and <strong>values</strong> inside braces:</p>
@@ -49,10 +63,10 @@
   <span class="c-var">font-size</span>: <span class="c-num">40px</span>;
   <span class="c-var">text-align</span>: <span class="c-str">center</span>;
 }</pre>
-  <p>Selectors can target tags (<code>p</code>), classes (<code>.btn</code>), or IDs (<code>#header</code>). Classes are the workhorse — reusable across many elements.</p>
+  <p>Selectors target tags (<code>p</code>), classes (<code>.btn</code>), or IDs (<code>#header</code>). Classes are the workhorse — reusable across many elements.</p>
 
   <h2>The Box Model — the #1 thing to master</h2>
-  <p>Every element on a page is a rectangular <strong>box</strong> with four layers, from inside out: <strong>content → padding → border → margin</strong>. Get this and CSS layout stops being frustrating.</p>
+  <p>Every element is a rectangular <strong>box</strong> with four layers, inside out: <strong>content → padding → border → margin</strong>. Get this and CSS layout stops being frustrating.</p>
 
   <div class="demo">
     <div class="demo-label">Drag the sliders — see each layer grow</div>
@@ -88,10 +102,10 @@ h1 {
 }</textarea>
     <iframe id="cssFrame"></iframe>
   </div>
-  <p style="color:var(--ink-dim);font-family:var(--mono);font-size:13px">↑ Change a color or number, watch the card restyle instantly.</p>
+  <p style="color:var(--ink-dim);font-family:var(--mono);font-size:13px">↑ Change a color or number, watch the card restyle instantly. Try <code>background: black</code> on <code>body</code> — then fix the text color.</p>
 
   <h2>Layout — Flexbox &amp; Grid</h2>
-  <p>The two modern tools for arranging boxes on a page. He'll use these constantly.</p>
+  <p>The two modern tools for arranging boxes on a page. You'll use these constantly — including on every site you admire.</p>
   <div class="vs">
     <div class="side a"><h4>Flexbox</h4><ul><li>For <strong>one direction</strong> — a row or a column</li><li>Nav bars, button groups, centering</li><li><code>display: flex</code></li></ul></div>
     <div class="mid">&amp;</div>
@@ -108,7 +122,7 @@ h1 {
   <div class="box"><div class="label">Mobile-first mindset</div><p style="margin:0">Most web traffic is phones. Design for the small screen first, then add layout for bigger screens. It's easier than shrinking a desktop design down.</p></div>
 
   <h2>A touch of polish — transitions</h2>
-  <p>Smooth hover effects and simple animations make a site feel alive:</p>
+  <p>Smooth hover effects make a site feel alive (every hover on <em>this</em> page uses them):</p>
   <pre><span class="c-fn">.btn</span> {
   <span class="c-var">transition</span>: <span class="c-num">0.2s</span>;
 }
@@ -116,7 +130,25 @@ h1 {
   <span class="c-var">transform</span>: <span class="c-fn">scale</span>(<span class="c-num">1.05</span>);  <span class="c-com">/* grows slightly */</span>
 }</pre>
 
-  <div class="box analogy"><div class="label">Project</div><p style="margin:0">Take the plain profile page from Module 04 and <strong>style it into something he'd actually show friends</strong> — nice fonts, colors, spacing, a card layout, and make it look good on his phone.</p></div>
+  <div class="quiz" id="quiz5"></div>
+
+  <div class="mission">
+    <div class="m-head"><span class="badge">Mission 05</span><h3>Make your profile page yours</h3></div>
+    <p>Take the plain HTML page from Mission 04 and style it into something you'd actually show friends.</p>
+    <div id="mission5"></div>
+  </div>
+
+  <div class="recap">
+    <div class="label">TL;DR — carry these forward</div>
+    <ul>
+      <li>CSS grammar: <strong>selector { property: value; }</strong> — classes are your main tool</li>
+      <li>Every element is a box: <strong>content → padding → border → margin</strong></li>
+      <li><strong>Flexbox</strong> = one direction · <strong>Grid</strong> = rows and columns · media queries = responsive</li>
+      <li>Design mobile-first; add transitions for polish</li>
+    </ul>
+  </div>
+
+  <div class="complete-bar"></div>
 
 </div>
 
@@ -125,6 +157,7 @@ h1 {
   <a class="next" href="module-6.html"><div class="dir">Next up →</div><div class="name">06 · JavaScript</div></a>
 </div></div>
 
+<script src="app.js"></script>
 <script>
 // box model
 function bm(){
@@ -140,8 +173,30 @@ function renderCss(){
   frame.srcdoc=html;
 }
 cssEd.addEventListener('input',renderCss);renderCss();
-const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
-document.querySelectorAll('.box,.vs,.demo,.live').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+makeQuiz('quiz5',[
+  {q:'You want space <em>between</em> a button\'s text and its edge. Which property?',
+   opts:['margin','border','padding','gap'],a:2,
+   why:'<strong>Padding</strong> = inside space (content to border). <strong>Margin</strong> = outside space (pushing neighbors away). Mixing these up is the classic box-model bug.'},
+  {q:'A horizontal navigation bar — logo left, links right. Best tool?',
+   opts:['Grid','Flexbox','Media queries','Tables'],a:1,
+   why:'One direction (a row) → <strong>Flexbox</strong>. Grid shines when you need rows <em>and</em> columns at once, like a photo gallery.'},
+  {q:'What does <code>@media (max-width: 600px)</code> mean?',
+   opts:['Limit page width to 600px','Apply these styles only on screens 600px or narrower','Load a smaller image on phones','Set the maximum font size'],a:1,
+   why:'A media query is a <strong>condition</strong>: "if the screen is this size, use these styles." It\'s the core mechanism of responsive design.'}
+]);
+
+makeMission('mission5','m5',[
+  'Create <code>styles.css</code> next to your Mission 04 page and connect it with <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>',
+  'Pick a font and 2–3 colors (try <a href="https://coolors.co" target="_blank" style="color:var(--pink)">coolors.co</a>) — set them on <code>body</code> and headings',
+  'Turn your bio into a card: background, padding, border-radius, and a subtle box-shadow',
+  'Add a hover transition to your link — scale or color change',
+  'Shrink the browser window to phone width. Broken? Add a media query and fix it',
+  'Press F12 → toggle device toolbar — check it on a fake iPhone screen'
+]);
+
+initModulePage(5);
+initReveal('.box,.vs,.demo,.live,.quiz,.mission,.recap,.goals');
 </script>
 </body>
 </html>

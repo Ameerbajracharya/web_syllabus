@@ -30,19 +30,33 @@
   <div class="narrow">
     <div class="d-num">MODULE 06</div>
     <h1>JavaScript — Making Pages Do Things</h1>
-    <p>HTML is structure, CSS is style, <strong>JavaScript is behavior</strong>. Clicks, popups, live updates, games — this is the language that makes a page react.</p>
+    <p>HTML is structure, CSS is style, <strong>JavaScript is behavior</strong>. Clicks, popups, live updates, games — this is your first real programming language.</p>
+    <div class="hero-chips">
+      <span class="chip">⏱ <b>~60 min</b></span>
+      <span class="chip">🧪 live counter + <b>working to-do app</b></span>
+      <span class="chip">🧠 guess-the-output challenges</span>
+    </div>
   </div>
 </section>
 
 <div class="content narrow">
 
-  <p class="big lead-accent">This is his first taste of real <strong>programming</strong> — logic, decisions, and data. Everything before was describing a page; now the page can think and respond.</p>
+  <div class="goals">
+    <div class="label">After this module you can</div>
+    <ul>
+      <li>Use <strong>variables, if/else, loops, functions</strong> — the core of all programming</li>
+      <li>Change a page live through the <strong>DOM</strong> and react to <strong>events</strong></li>
+      <li>Read a small JS program and <strong>predict what it prints</strong></li>
+    </ul>
+  </div>
+
+  <p class="big lead-accent">This is your first taste of real <strong>programming</strong> — logic, decisions, and data. Everything before described a page; from now on the page can think and respond.</p>
 
   <div class="box analogy"><div class="label">The house analogy, completed</div><p style="margin:0"><strong>HTML</strong> = the rooms and walls. <strong>CSS</strong> = the paint and furniture. <strong>JavaScript</strong> = the electricity — light switches, the doorbell, the thermostat. It makes the house <em>interactive</em>.</p></div>
 
   <h2>Variables — storing information</h2>
   <p>A variable is a labeled box that holds a value:</p>
-  <pre><span class="c-kw">let</span> <span class="c-var">name</span> = <span class="c-str">"Alex"</span>;      <span class="c-com">// text (a string)</span>
+  <pre><span class="c-kw">let</span> <span class="c-var">name</span> = <span class="c-str">"Sam"</span>;       <span class="c-com">// text (a string)</span>
 <span class="c-kw">let</span> <span class="c-var">age</span> = <span class="c-num">16</span>;           <span class="c-com">// a number</span>
 <span class="c-kw">let</span> <span class="c-var">isStudent</span> = <span class="c-kw">true</span>;  <span class="c-com">// true/false (boolean)</span></pre>
 
@@ -69,7 +83,7 @@
   <h2>Arrays &amp; objects — organizing data</h2>
   <div class="cards">
     <div class="card"><div class="k">A LIST</div><h4>Array</h4><pre style="margin:8px 0 0;font-size:12px;padding:12px"><span class="c-kw">let</span> fruits = [<span class="c-str">"apple"</span>,<span class="c-str">"pear"</span>];</pre></div>
-    <div class="card"><div class="k">LABELED DATA</div><h4>Object</h4><pre style="margin:8px 0 0;font-size:12px;padding:12px"><span class="c-kw">let</span> user = {name:<span class="c-str">"Al"</span>,age:<span class="c-num">16</span>};</pre></div>
+    <div class="card"><div class="k">LABELED DATA</div><h4>Object</h4><pre style="margin:8px 0 0;font-size:12px;padding:12px"><span class="c-kw">let</span> user = {name:<span class="c-str">"Sam"</span>,age:<span class="c-num">16</span>};</pre></div>
   </div>
 
   <h2>The DOM — JS controlling the page</h2>
@@ -102,17 +116,35 @@ button.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</s
       <input class="input" id="todoIn" type="text" placeholder="Type a task, press Enter…">
       <ul id="todoList"></ul>
     </div>
-    <p style="color:var(--ink-dim);font-family:var(--mono);font-size:12px;margin:14px 0 0">Add tasks, click text to complete, × to delete. This tiny app uses everything above.</p>
+    <p style="color:var(--ink-dim);font-family:var(--mono);font-size:12px;margin:14px 0 0">Add tasks, click text to complete, × to delete. This tiny app uses everything above — and it's the same pattern behind every app you use.</p>
   </div>
 
   <h2>Fetching data (a peek ahead)</h2>
-  <p>JS can ask a server for data <em>while the page stays open</em> — this is how feeds refresh without reloading. It talks to <strong>APIs</strong> (Module 07) over HTTP:</p>
+  <p>JS can ask a server for data <em>while the page stays open</em> — that's how feeds refresh without reloading. It talks to <strong>APIs</strong> (Module 07) over HTTP:</p>
   <pre><span class="c-kw">const</span> res = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(<span class="c-str">"/api/weather"</span>);
 <span class="c-kw">const</span> data = <span class="c-kw">await</span> res.<span class="c-fn">json</span>();</pre>
 
-  <div class="box"><div class="label">Where JS fits vs PHP</div><p style="margin:0">JavaScript runs in the <strong>browser</strong> (frontend) — instant reactions on screen. <strong>PHP</strong> runs on the <strong>server</strong> (backend) — databases, logins, saving data. Real apps use both. That's exactly where we go next.</p></div>
+  <div class="box"><div class="label">Where JS fits vs PHP</div><p style="margin:0">JavaScript runs in the <strong>browser</strong> (frontend) — instant reactions on screen. <strong>PHP</strong> runs on the <strong>server</strong> (backend) — databases, logins, saving data. Real apps use both. That's exactly where you go next.</p></div>
 
-  <div class="box analogy"><div class="label">Project</div><p style="margin:0">Have him build a real <strong>interactive mini-app</strong>: a quiz, a to-do list, or a simple guessing game. Nothing teaches JS like making something that responds to <em>him</em>.</p></div>
+  <div class="quiz" id="quiz6"></div>
+
+  <div class="mission">
+    <div class="m-head"><span class="badge">Mission 06</span><h3>Build something that responds to you</h3></div>
+    <p>Nothing teaches JS like making a thing that reacts. Pick ONE mini-app and build it: a number guessing game, a quiz, or a to-do list.</p>
+    <div id="mission6"></div>
+  </div>
+
+  <div class="recap">
+    <div class="label">TL;DR — carry these forward</div>
+    <ul>
+      <li><strong>Variables</strong> store data · <strong>if/else</strong> decides · <strong>loops</strong> repeat · <strong>functions</strong> reuse</li>
+      <li><strong>Arrays</strong> = lists · <strong>objects</strong> = labeled data — you'll use both daily</li>
+      <li>The <strong>DOM</strong> lets JS change the page; <strong>events</strong> let the page react to the user</li>
+      <li>These exact concepts (variables, if, loops, functions) reappear in PHP next — with different spelling</li>
+    </ul>
+  </div>
+
+  <div class="complete-bar"></div>
 
 </div>
 
@@ -121,6 +153,7 @@ button.<span class="c-fn">addEventListener</span>(<span class="c-str">"click"</s
   <a class="next" href="module-7.html"><div class="dir">Next up →</div><div class="name">07 · Languages &amp; PHP</div></a>
 </div></div>
 
+<script src="app.js"></script>
 <script>
 // counter
 let count=0;const cn=document.getElementById('cnum');
@@ -139,8 +172,32 @@ function drawTodos(){
   });
 }
 tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&tin.value.trim()){todos.push({text:tin.value.trim(),done:false});tin.value='';drawTodos()}});
-const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
-document.querySelectorAll('.box,.cards,.demo').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+makeQuiz('quiz6',[
+  {q:'🧠 <em>Guess the output.</em><pre style="margin:10px 0 0">let x = 10;\nif (x > 5) { console.log("big"); }\nelse { console.log("small"); }</pre>',
+   opts:['big','small','10','Nothing — it crashes'],a:0,
+   why:'<code>x</code> is 10, and 10 &gt; 5 is true — so the <code>if</code> branch runs and prints <strong>big</strong>. The <code>else</code> is skipped entirely.'},
+  {q:'🧠 <em>Guess the output.</em><pre style="margin:10px 0 0">function double(n) { return n * 2; }\nconsole.log(double(4) + 1);</pre>',
+   opts:['9','8','41','81'],a:0,
+   why:'<code>double(4)</code> returns 8, then <code>8 + 1 = 9</code>. Functions <em>return</em> values you can keep calculating with.'},
+  {q:'🧠 <em>Guess the output.</em><pre style="margin:10px 0 0">let fruits = ["apple", "pear", "kiwi"];\nconsole.log(fruits.length);</pre>',
+   opts:['2','3','"kiwi"','apple,pear,kiwi'],a:1,
+   why:'<code>.length</code> counts the items — there are <strong>3</strong>. (Careful: positions start at 0, so <code>fruits[0]</code> is "apple" — but length still counts normally.)'},
+  {q:'What connects JavaScript to the actual page content?',
+   opts:['CSS','The DOM','HTTP','The console'],a:1,
+   why:'The <strong>DOM</strong> is JS\'s live model of the HTML — <code>document.querySelector(...)</code> reaches into it to read or change anything.'}
+]);
+
+makeMission('mission6','m6',[
+  'Create <code>script.js</code> next to your profile page and connect it: <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> just before <code>&lt;/body&gt;</code>',
+  'Warm-up: make a button that changes your page\'s heading when clicked (querySelector + addEventListener)',
+  'Build your mini-app: guessing game (random number + if/else), quiz (array of questions + score), or to-do list (like the demo above)',
+  'Break it on purpose, read the red error in the F12 console, fix it — debugging IS the skill',
+  'Show it to someone and watch them use it. That feeling? That\'s why people build software.'
+]);
+
+initModulePage(6);
+initReveal('.box,.cards,.demo,.quiz,.mission,.recap,.goals');
 </script>
 </body>
 </html>

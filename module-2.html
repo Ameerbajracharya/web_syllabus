@@ -27,13 +27,27 @@
   <div class="narrow">
     <div class="d-num">MODULE 02</div>
     <h1>The Network — How Computers Find Each Other</h1>
-    <p>The internet is just millions of computers passing messages. This module is the postal system behind it: addresses, phonebooks, and the rules for delivery.</p>
+    <p>The internet is just millions of computers passing messages. This module is the postal system behind it: addresses, phonebooks, and the rules of delivery.</p>
+    <div class="hero-chips">
+      <span class="chip">⏱ <b>~25 min</b></span>
+      <span class="chip">🧪 <b>2</b> interactive demos</span>
+      <span class="chip">⚡ quiz + mission at the end</span>
+    </div>
   </div>
 </section>
 
 <div class="content narrow">
 
-  <p class="big lead-accent">The internet isn't a "cloud." It's real cables, wifi signals, and machines physically connected worldwide. When you load a site, your computer sends a message that travels through this web to another computer and back.</p>
+  <div class="goals">
+    <div class="label">After this module you can</div>
+    <ul>
+      <li>Explain <strong>client vs server</strong> — and which side you'll be building</li>
+      <li>Say what an <strong>IP address</strong> is and what <strong>DNS</strong> does for you</li>
+      <li>Trace a message through the <strong>7 OSI layers</strong>, packets and ports included</li>
+    </ul>
+  </div>
+
+  <p class="big lead-accent">The internet isn't a "cloud." It's real cables, wifi signals, and machines physically connected worldwide. When you load a site, your computer sends a message across this web to another computer — and gets an answer back.</p>
 
   <h2>Client &amp; Server — the core idea</h2>
   <p>Almost everything on the web is this: one computer <strong>asks</strong>, another <strong>answers</strong>.</p>
@@ -42,17 +56,17 @@
     <div class="mid">⇄</div>
     <div class="side b"><h4>Server</h4><ul><li>The one that <strong>answers</strong></li><li>A powerful always-on computer</li><li>"Here's the page you asked for"</li></ul></div>
   </div>
-  <p>When he builds a Laravel app later, <strong>he's writing the server side</strong> — the part that answers requests.</p>
+  <p>When you build your Laravel app later, <strong>you're writing the server side</strong> — the part that answers requests. Keep that destination in mind all through this module.</p>
 
   <h2>IP Address — every device's home address</h2>
-  <p>For a message to reach the right computer, that computer needs an address. That's an <strong>IP address</strong>, like <code style="color:var(--cyan)">142.250.190.78</code>. Every device online has one.</p>
+  <p>For a message to reach the right computer, that computer needs an address. That's an <strong>IP address</strong>, like <code style="color:var(--cyan)">142.250.190.78</code>. Every device online has one — including the phone or laptop you're reading this on.</p>
   <div class="cards">
     <div class="card"><div class="k">THE OLD ONE</div><h4>IPv4</h4><p>Looks like <code>192.168.1.1</code>. About 4 billion addresses — we ran out.</p></div>
     <div class="card"><div class="k">THE NEW ONE</div><h4>IPv6</h4><p>Longer, like <code>2001:0db8::7334</code>. Practically unlimited addresses.</p></div>
   </div>
 
   <h2>DNS — the internet's phonebook</h2>
-  <p>Nobody wants to memorize <code style="color:var(--cyan)">142.250.190.78</code>. So we use names like <code style="color:var(--cyan)">google.com</code>. <strong>DNS (Domain Name System)</strong> is the service that translates the name into the number, automatically, every time.</p>
+  <p>Nobody wants to memorize <code style="color:var(--cyan)">142.250.190.78</code>. So we use names like <code style="color:var(--cyan)">google.com</code>. <strong>DNS (Domain Name System)</strong> translates the name into the number — automatically, every single time you visit a site.</p>
 
   <div class="demo">
     <div class="demo-label">Watch a DNS lookup happen</div>
@@ -62,11 +76,11 @@
 
   <div class="box analogy">
     <div class="label">Think of it like</div>
-    <p style="margin:0">You want to call "Pizza Palace" but your phone needs a number. DNS is the contacts app: you type the name, it finds the number, and dials it — you never see the digits.</p>
+    <p style="margin:0">You want to call "Pizza Palace" but your phone needs a number. DNS is the contacts app: you type the name, it finds the number and dials — you never see the digits.</p>
   </div>
 
   <h2>The 7 OSI Layers</h2>
-  <p>How does a message actually get from one computer to another? Engineers split the whole journey into <strong>7 layers</strong>, each with one job. A message goes <em>down</em> the layers on the sender's side, across the wire, then <em>up</em> the layers on the receiver's side. <strong>Tap each layer:</strong></p>
+  <p>How does a message actually travel from one computer to another? Engineers split the journey into <strong>7 layers</strong>, each with one job. A message goes <em>down</em> the layers on the sender's side, across the wire, then <em>up</em> the layers on the receiver's side. <strong>Tap each layer:</strong></p>
 
   <div class="osi" id="osi">
     <div class="layer" data-d="What you actually see & use — your browser, the website itself. (HTTP lives here.)"><span class="ln">7</span><span class="nm">Application</span><span class="ds">The apps you use — browsers, websites, email</span></div>
@@ -84,16 +98,31 @@
     <p style="margin:0">You write a letter (App), put it in an envelope (Presentation), address it (Network), the post office splits a big shipment into trucks (Transport/packets), drives the roads (Physical), and the recipient opens it in reverse order. Same idea, for data.</p>
   </div>
 
-  <h2>Two more terms he'll hear constantly</h2>
+  <h2>Two more terms you'll hear constantly</h2>
   <div class="cards">
     <div class="card"><div class="k">SMALL CHUNKS</div><h4>Packets</h4><p>Big data is chopped into small numbered pieces, sent separately, and reassembled on arrival. If one gets lost, only that piece is resent.</p></div>
     <div class="card"><div class="k">DOORS ON A COMPUTER</div><h4>Ports</h4><p>One computer runs many services. Ports (like :80, :443) are numbered doors so the right message reaches the right service.</p></div>
   </div>
 
-  <div class="box">
-    <div class="label">Outcome</div>
-    <p style="margin:0">He can now trace what happens when you type a URL and hit enter: DNS finds the IP → a request travels down the OSI stack as packets → reaches the server on a specific port → the answer comes back. Next module: what that request/answer actually looks like.</p>
+  <div class="quiz" id="quiz2"></div>
+
+  <div class="mission">
+    <div class="m-head"><span class="badge">Mission 02</span><h3>See the network for real</h3></div>
+    <p>The network is invisible until you look. These commands make it visible — all safe, all read-only.</p>
+    <div id="mission2"></div>
   </div>
+
+  <div class="recap">
+    <div class="label">TL;DR — carry these forward</div>
+    <ul>
+      <li><strong>Client asks, server answers</strong> — you'll be building servers</li>
+      <li><strong>IP address</strong> = a device's number · <strong>DNS</strong> = the phonebook turning names into numbers</li>
+      <li>Data travels as <strong>packets</strong>, through <strong>7 layers</strong>, arriving at a numbered <strong>port</strong></li>
+      <li>Type a URL → DNS finds the IP → packets travel → server answers. Next: what that answer looks like</li>
+    </ul>
+  </div>
+
+  <div class="complete-bar"></div>
 
 </div>
 
@@ -102,6 +131,7 @@
   <a class="next" href="module-3.html"><div class="dir">Next up →</div><div class="name">03 · The Web</div></a>
 </div></div>
 
+<script src="app.js"></script>
 <script>
 // DNS animation
 const stage=document.getElementById('dnsStage'),go=document.getElementById('dnsGo');
@@ -132,9 +162,28 @@ document.querySelectorAll('#osi .layer').forEach(l=>l.addEventListener('click',(
   info.querySelector('.label').textContent='Layer '+l.querySelector('.ln').textContent+' · '+l.querySelector('.nm').textContent;
   info.querySelector('p').textContent=l.dataset.d;
 }));
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
-document.querySelectorAll('.box,.vs,.cards,.demo,.osi').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+makeQuiz('quiz2',[
+  {q:'You open Instagram on your phone. In that moment, your phone is…',
+   opts:['A server','A client','A DNS','A packet'],a:1,
+   why:'Your phone <strong>asks</strong> for the feed — that makes it the client. Instagram\'s always-on computers answer — they\'re the servers.'},
+  {q:'What does DNS actually do?',
+   opts:['Encrypts your data','Speeds up your wifi','Turns a domain name into an IP address','Splits data into packets'],a:2,
+   why:'DNS is the phonebook: <code>google.com</code> in, <code>142.250.190.78</code> out. No encryption, no packets — just name → number.'},
+  {q:'A 50MB video is sent to you and one small piece goes missing on the way. What happens?',
+   opts:['The whole video is resent','Just that one packet is resent','The video plays with a hole in it','The connection closes'],a:1,
+   why:'Data travels as numbered <strong>packets</strong>. Lose one, resend one — that\'s the whole point of chopping data up (Layer 4, TCP\'s job).'}
+]);
+
+makeMission('mission2','m2',[
+  'Open a terminal (Windows: search "cmd") and run <code>ping google.com</code> — the numbers you see are milliseconds to a real server and back',
+  'Run <code>nslookup google.com</code> — you just did a DNS lookup manually. That\'s the real IP',
+  'Try <code>nslookup</code> on your favorite site and paste its IP into the browser — see what happens',
+  'Find your own IP: run <code>ipconfig</code> and spot your device\'s address on the network'
+]);
+
+initModulePage(2);
+initReveal('.box,.vs,.cards,.demo,.osi,.quiz,.mission,.recap,.goals');
 </script>
 </body>
 </html>

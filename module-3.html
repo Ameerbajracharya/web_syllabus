@@ -25,16 +25,30 @@
   <div class="narrow">
     <div class="d-num">MODULE 03</div>
     <h1>The Web &amp; How Pages Reach You</h1>
-    <p>The web is the layer of the internet made of pages and links. Now we learn the exact language browsers and servers use to trade them.</p>
+    <p>The web is the layer of the internet made of pages and links. Now you learn the exact language browsers and servers use to trade them.</p>
+    <div class="hero-chips">
+      <span class="chip">⏱ <b>~25 min</b></span>
+      <span class="chip">🧪 HTTP demo + <b>status-code game</b></span>
+      <span class="chip">⚡ quiz + mission at the end</span>
+    </div>
   </div>
 </section>
 
 <div class="content narrow">
 
+  <div class="goals">
+    <div class="label">After this module you can</div>
+    <ul>
+      <li>Describe an <strong>HTTP request/response</strong> round-trip from memory</li>
+      <li>Read any <strong>URL</strong> and any <strong>status code</strong> like a developer</li>
+      <li>Explain <strong>HTTPS</strong>, <strong>cookies</strong>, and the <strong>frontend/backend</strong> split</li>
+    </ul>
+  </div>
+
   <p class="big lead-accent">The internet is the roads. The <strong>web</strong> is one kind of traffic on those roads — pages, requested and delivered using a protocol called HTTP.</p>
 
   <h2>HTTP — the request/response conversation</h2>
-  <p><strong>HTTP (HyperText Transfer Protocol)</strong> is the agreed-upon language between your browser (client) and the website's server. It's always a back-and-forth: the browser sends a <strong>request</strong>, the server sends a <strong>response</strong>.</p>
+  <p><strong>HTTP (HyperText Transfer Protocol)</strong> is the agreed-upon language between your browser (client) and a website's server. Always a back-and-forth: the browser sends a <strong>request</strong>, the server sends a <strong>response</strong>.</p>
 
   <div class="demo">
     <div class="demo-label">Watch one HTTP round-trip</div>
@@ -43,7 +57,7 @@
   </div>
 
   <h2>HTTP vs HTTPS — what the "S" means</h2>
-  <p>The <strong>S</strong> stands for <strong>Secure</strong>. Plain HTTP sends everything as readable text — anyone snooping on the network can read it. HTTPS encrypts it with <strong>SSL/TLS</strong>, so it's scrambled gibberish to anyone in between. That's the padlock in your address bar.</p>
+  <p>The <strong>S</strong> stands for <strong>Secure</strong>. Plain HTTP sends everything as readable text — anyone snooping on the network can read it. HTTPS encrypts it with <strong>SSL/TLS</strong>, so snoopers see scrambled gibberish. That's the padlock in your address bar.</p>
   <div class="vs">
     <div class="side a"><h4>🔓 HTTP</h4><ul><li>Data sent as <strong>plain text</strong></li><li>Anyone can read it in transit</li><li>No padlock — browsers warn "Not secure"</li><li>Fine only for practice, never real logins</li></ul></div>
     <div class="mid">VS</div>
@@ -61,13 +75,13 @@
   </div>
   <ul>
     <li><strong>Protocol</strong> — how to talk (https)</li>
-    <li><strong>Domain</strong> — which server (found via DNS)</li>
+    <li><strong>Domain</strong> — which server (found via DNS, Module 02)</li>
     <li><strong>Path</strong> — which page/resource on that server</li>
     <li><strong>Query</strong> — extra options (filters, search terms)</li>
   </ul>
 
   <h2>Methods &amp; status codes</h2>
-  <p>Requests come in types (<strong>methods</strong>), and responses come with a numeric <strong>status code</strong> that says how it went.</p>
+  <p>Requests come in types (<strong>methods</strong>), and every response carries a numeric <strong>status code</strong> saying how it went.</p>
   <div class="cards">
     <div class="card"><div class="k">METHODS</div><h4>GET vs POST</h4><p><strong>GET</strong> = "give me data" (loading a page).<br><strong>POST</strong> = "here's data to save" (submitting a form). Also PUT (update) &amp; DELETE.</p></div>
     <div class="card"><div class="k">RESPONSES</div><h4>Status codes</h4>
@@ -81,8 +95,10 @@
   </div>
   <p style="color:var(--ink-dim);font-family:var(--mono);font-size:13px">Memory trick: <strong>2xx</strong> = good · <strong>3xx</strong> = go elsewhere · <strong>4xx</strong> = you messed up · <strong>5xx</strong> = server messed up.</p>
 
+  <div class="quiz" id="codeGame"></div>
+
   <h2>Frontend vs Backend</h2>
-  <p>This split defines the whole industry — and where PHP/Laravel fit.</p>
+  <p>This split defines the whole industry — and your path through it.</p>
   <div class="vs">
     <div class="side a"><h4>Frontend</h4><ul><li>Runs in <strong>your browser</strong></li><li>What you see &amp; click</li><li>HTML, CSS, JavaScript</li><li>Modules 04–06</li></ul></div>
     <div class="mid">+</div>
@@ -95,7 +111,25 @@
     <div class="card"><div class="k">APP-TO-APP</div><h4>APIs (preview)</h4><p>An API lets one program request data from another over HTTP — e.g. your app asking a weather service. Deep dive in Module 07.</p></div>
   </div>
 
-  <div class="box"><div class="label">Outcome</div><p style="margin:0">He now understands the full journey of a page — DNS → HTTP request → server → response → browser renders it — before writing a single line. Time to build. Next: HTML.</p></div>
+  <div class="quiz" id="quiz3"></div>
+
+  <div class="mission">
+    <div class="m-head"><span class="badge">Mission 03</span><h3>Spy on real HTTP traffic</h3></div>
+    <p>Your browser has professional tools built in. Time to use them like a developer.</p>
+    <div id="mission3"></div>
+  </div>
+
+  <div class="recap">
+    <div class="label">TL;DR — carry these forward</div>
+    <ul>
+      <li>The web runs on <strong>HTTP</strong>: browser requests, server responds — every time</li>
+      <li><strong>HTTPS</strong> = HTTP + encryption. Non-negotiable for real sites</li>
+      <li>URL = protocol + domain + path + query · status codes: <strong>2xx good, 3xx moved, 4xx your fault, 5xx server's fault</strong></li>
+      <li><strong>Frontend</strong> (browser: HTML/CSS/JS) + <strong>backend</strong> (server: PHP/Laravel) — you'll learn both, starting next module</li>
+    </ul>
+  </div>
+
+  <div class="complete-bar"></div>
 
 </div>
 
@@ -104,6 +138,7 @@
   <a class="next" href="module-4.html"><div class="dir">Next up →</div><div class="name">04 · HTML</div></a>
 </div></div>
 
+<script src="app.js"></script>
 <script>
 const stage=document.getElementById('httpStage'),go=document.getElementById('httpGo');
 const steps=[
@@ -127,8 +162,44 @@ go.addEventListener('click',()=>{
     if(i===steps.length-1){go.disabled=false;go.style.opacity=1;go.textContent='Send again →'}
   },i*550));
 });
-const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
-document.querySelectorAll('.box,.vs,.cards,.demo,.url-parts').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+// status-code game — scenario → pick the code
+makeQuiz('codeGame',[
+  {q:'🎮 <em>Status-code game.</em> You click an old bookmark and land on "this page doesn\'t exist." The server sent…',
+   opts:['200','301','404','500'],a:2,
+   why:'<strong>404 Not Found</strong> — the server is fine, but nothing lives at that path. 4xx = the request\'s fault.'},
+  {q:'You type <code>facebook.com</code> and the browser silently ends up on <code>www.facebook.com</code>. What came back first?',
+   opts:['200','301','404','500'],a:1,
+   why:'<strong>301 Moved Permanently</strong> — the server said "that content lives over there now," and the browser followed automatically. 3xx = go elsewhere.'},
+  {q:'A site loads perfectly, instantly. Behind the scenes that page arrived with…',
+   opts:['200','301','404','500'],a:0,
+   why:'<strong>200 OK</strong> — the everyday success code. You receive hundreds of these per day without knowing.'},
+  {q:'You submit a form and see a broken "something went wrong on our end" page. Most likely code?',
+   opts:['200','301','404','500'],a:3,
+   why:'<strong>500 Internal Server Error</strong> — the server\'s own code crashed. 5xx = server\'s fault, and as a backend dev, your bug to fix.'}
+]);
+
+makeQuiz('quiz3',[
+  {q:'What exactly does the S in HTTPS protect you from?',
+   opts:['Viruses in downloads','Someone on the network reading your data in transit','Fake websites','Slow connections'],a:1,
+   why:'HTTPS <strong>encrypts data in transit</strong> so snoopers (e.g. on public wifi) see gibberish. It doesn\'t scan for viruses or guarantee the site itself is honest.'},
+  {q:'In <code>https://shop.com/cart?item=42</code>, what is <code>/cart</code>?',
+   opts:['The protocol','The domain','The path','The query'],a:2,
+   why:'Protocol = <code>https</code> · domain = <code>shop.com</code> · <strong>path = <code>/cart</code></strong> · query = <code>?item=42</code>.'},
+  {q:'Why do sites need cookies to keep you logged in?',
+   opts:['HTTP is stateless — it forgets you between requests','Cookies make pages load faster','Servers can\'t store data','HTTPS requires them'],a:0,
+   why:'Every HTTP request stands alone — the server has no memory of the last one. The cookie is your "hand stamp" proving you already logged in.'}
+]);
+
+makeMission('mission3','m3',[
+  'Press <strong>F12</strong> on any site, open the <strong>Network</strong> tab, refresh — watch dozens of real HTTP requests fly',
+  'Click one request: find its <strong>method</strong> (GET/POST) and <strong>status code</strong>',
+  'Visit a page that doesn\'t exist (e.g. <code>google.com/thispagedoesnotexist</code>) and confirm the 404 in the Network tab',
+  'Find the padlock icon on this or any site — click it and see the HTTPS certificate'
+]);
+
+initModulePage(3);
+initReveal('.box,.vs,.cards,.demo,.url-parts,.quiz,.mission,.recap,.goals');
 </script>
 </body>
 </html>

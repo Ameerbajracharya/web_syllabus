@@ -13,27 +13,33 @@
   <div class="wrap">
     <div class="eyebrow">// curriculum.init( )</div>
     <h1 class="title">Web Development<span class="stack">from the ground up</span></h1>
-    <p class="lede">You don't start by writing code. You start by understanding the machine, then the network, then the web — and only then, the building. Learned bottom to top, ending in PHP &amp; Laravel.</p>
+    <p class="lede">You don't start by writing code. You start by understanding the machine, then the network, then the web — and only then do you build. Bottom to top, ending with you shipping a real PHP &amp; Laravel app.</p>
     <div class="meta">
       <span class="chip"><b>8</b> modules</span>
-      <span class="chip"><b>0</b> prior experience</span>
+      <span class="chip"><b>0</b> prior experience needed</span>
+      <span class="chip">~<b>6h</b> of reading + missions</span>
       <span class="chip">hardware → <b>PHP</b> → <b>Laravel</b></span>
-      <span class="chip">click any card to open it</span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Your progress</span><span><b id="progressCount">0</b> / 8 modules</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <a class="btn-continue" id="continueBtn" href="module-1.html">Start module 01 →</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <div class="section-head"><h2>The Foundations</h2><div class="line"></div></div>
+  <div class="section-head"><h2>The Foundations — how it all works</h2><div class="line"></div></div>
 
   <a class="module m1" href="module-1.html">
     <div class="m-num"><span class="n">01</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">Before any code</span>
+      <span class="m-tag">Before any code · ~20 min</span>
       <h3>What Is a Computer, Really?</h3>
-      <p class="desc">Hardware vs software, how a machine follows instructions, and why everything is 1s and 0s.</p>
-      <div class="m-preview"><span>CPU / RAM / storage</span><span>OS</span><span>binary</span><span>hardware vs software</span></div>
+      <p class="desc">Hardware vs software, how a machine follows your instructions, and why everything is 1s and 0s.</p>
+      <div class="m-preview"><span>CPU / RAM / storage</span><span>OS</span><span>binary toy</span><span>quiz</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
@@ -41,10 +47,10 @@
   <a class="module m2" href="module-2.html">
     <div class="m-num"><span class="n">02</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">How machines talk</span>
+      <span class="m-tag">How machines talk · ~25 min</span>
       <h3>The Network</h3>
       <p class="desc">How computers find each other: IP addresses, DNS, the 7 OSI layers, packets, client vs server.</p>
-      <div class="m-preview"><span>IP</span><span>DNS</span><span>OSI 7 layers</span><span>packets</span><span>ports</span></div>
+      <div class="m-preview"><span>IP</span><span>DNS animation</span><span>OSI 7 layers</span><span>packets</span><span>ports</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
@@ -52,23 +58,23 @@
   <a class="module m3" href="module-3.html">
     <div class="m-num"><span class="n">03</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">The rules of the web</span>
+      <span class="m-tag">The rules of the web · ~25 min</span>
       <h3>The Web &amp; Its Protocols</h3>
-      <p class="desc">HTTP vs HTTPS, URLs, status codes, cookies, how the browser turns code into a page.</p>
-      <div class="m-preview"><span>HTTP/HTTPS</span><span>status codes</span><span>cookies</span><span>frontend vs backend</span></div>
+      <p class="desc">HTTP vs HTTPS, URLs decoded, status codes, cookies, and how the browser turns code into a page.</p>
+      <div class="m-preview"><span>HTTP round-trip</span><span>status-code game</span><span>cookies</span><span>frontend vs backend</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
 
-  <div class="section-head" style="margin-top:52px"><h2>The Build</h2><div class="line"></div></div>
+  <div class="section-head" style="margin-top:52px"><h2>The Build — your first code</h2><div class="line"></div></div>
 
   <a class="module m4" href="module-4.html">
     <div class="m-num"><span class="n">04</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">The skeleton</span>
+      <span class="m-tag">The skeleton · ~40 min</span>
       <h3>HTML — Structure</h3>
-      <p class="desc">Tags, elements, document structure, text, media, forms, and semantic HTML.</p>
-      <div class="m-preview"><span>tags</span><span>forms</span><span>semantic HTML</span><span>first page</span></div>
+      <p class="desc">Tags, elements, document structure, forms, semantic HTML — and a live editor to try it all instantly.</p>
+      <div class="m-preview"><span>tags</span><span>live editor</span><span>forms</span><span>semantic HTML</span><span>mission: profile page</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
@@ -76,10 +82,10 @@
   <a class="module m5" href="module-5.html">
     <div class="m-num"><span class="n">05</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">The style</span>
+      <span class="m-tag">The style · ~45 min</span>
       <h3>CSS — Design &amp; Layout</h3>
-      <p class="desc">The box model, colors &amp; fonts, Flexbox, Grid, responsive design, animation.</p>
-      <div class="m-preview"><span>box model</span><span>flexbox</span><span>grid</span><span>responsive</span></div>
+      <p class="desc">The box model (with sliders), colors &amp; fonts, Flexbox, Grid, responsive design, animation.</p>
+      <div class="m-preview"><span>box model toy</span><span>live CSS editor</span><span>flexbox</span><span>grid</span><span>responsive</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
@@ -87,23 +93,23 @@
   <a class="module m6" href="module-6.html">
     <div class="m-num"><span class="n">06</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">The brain (frontend)</span>
+      <span class="m-tag">The brain (frontend) · ~60 min</span>
       <h3>JavaScript — Interactivity</h3>
-      <p class="desc">Variables, logic, functions, the DOM, events — making pages actually do things.</p>
-      <div class="m-preview"><span>variables</span><span>functions</span><span>the DOM</span><span>events</span></div>
+      <p class="desc">Variables, logic, functions, the DOM, events — your first real programming, with working demos.</p>
+      <div class="m-preview"><span>variables</span><span>functions</span><span>the DOM</span><span>live to-do app</span><span>guess the output</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
 
-  <div class="section-head" style="margin-top:52px"><h2>The Backend &amp; Beyond</h2><div class="line"></div></div>
+  <div class="section-head" style="margin-top:52px"><h2>The Backend &amp; Beyond — real apps</h2><div class="line"></div></div>
 
   <a class="module m7" href="module-7.html">
     <div class="m-num"><span class="n">07</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">The engine room · PHP focus</span>
+      <span class="m-tag">The engine room · PHP focus · ~60 min</span>
       <h3>Programming Languages &amp; Backend Foundations</h3>
-      <p class="desc">Why we need a language, popular languages compared, deep dive into <b>PHP</b> — plus databases, package managers, APIs, and security.</p>
-      <div class="m-preview"><span>why a language</span><span>PHP</span><span>databases</span><span>Composer</span><span>APIs</span><span>security</span></div>
+      <p class="desc">Why the server needs a language, the big languages compared, your start with <b>PHP</b> — plus databases, Composer, APIs, and security.</p>
+      <div class="m-preview"><span>why a language</span><span>PHP</span><span>SQL</span><span>Composer</span><span>APIs &amp; JSON</span><span>security rules</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
@@ -111,10 +117,10 @@
   <a class="module m8" href="module-8.html">
     <div class="m-num"><span class="n">08</span><span class="dot"></span></div>
     <div class="m-body">
-      <span class="m-tag">Leveling up · Laravel focus</span>
+      <span class="m-tag">Leveling up · Laravel focus · ~60 min</span>
       <h3>Frameworks — PHP &amp; Laravel</h3>
-      <p class="desc">What a framework is, why Laravel exists, MVC, routing, Blade, Eloquent — plus Git, hosting &amp; deployment.</p>
-      <div class="m-preview"><span>what is a framework</span><span>Laravel</span><span>MVC</span><span>Eloquent</span><span>Git</span><span>deploy</span></div>
+      <p class="desc">What a framework is, MVC with an animated request journey, routing, Blade, Eloquent — plus Git, hosting, and shipping your app live.</p>
+      <div class="m-preview"><span>Laravel</span><span>MVC journey</span><span>Eloquent</span><span>Git</span><span>deploy</span></div>
       <span class="m-arrow">→</span>
     </div>
   </a>
@@ -124,9 +130,11 @@
 <footer style="border-top:1px solid var(--line);padding:48px 0 64px;text-align:center">
   <div class="wrap">
     <div style="font-family:var(--display);font-size:26px;font-weight:600;margin-bottom:10px">Bottom to top. Machine to Laravel app.</div>
-    <p style="color:var(--ink-dim);max-width:480px;margin:0 auto">Each module builds on the last. The "boring" foundations are exactly what make PHP &amp; Laravel click later. Click any card above to open the full lesson.</p>
+    <p style="color:var(--ink-dim);max-width:520px;margin:0 auto">Each module builds on the last, ends with a quiz and a hands-on mission, and remembers your progress. The "boring" foundations are exactly what make PHP &amp; Laravel click later.</p>
   </div>
 </footer>
 
+<script src="app.js"></script>
+<script>initIndexPage();</script>
 </body>
 </html>

@@ -19,21 +19,35 @@
   <div class="narrow">
     <div class="d-num">MODULE 01</div>
     <h1>What Is a Computer, Really?</h1>
-    <p>Strip away the screen, the games, the apps. Underneath, a computer is a very simple machine doing one thing incredibly fast: following instructions.</p>
+    <p>Strip away the screen, the games, the apps. Underneath, a computer is a very simple machine doing one thing incredibly fast: following instructions. Soon, <em>your</em> instructions.</p>
+    <div class="hero-chips">
+      <span class="chip">⏱ <b>~20 min</b></span>
+      <span class="chip">🧪 <b>1</b> interactive toy</span>
+      <span class="chip">⚡ quiz + mission at the end</span>
+    </div>
   </div>
 </section>
 
 <div class="content narrow">
 
-  <p class="big lead-accent">A computer takes in information (<strong>input</strong>), does something with it (<strong>process</strong>), and gives a result (<strong>output</strong>). That's it. Everything else is just that loop, repeated billions of times a second.</p>
+  <div class="goals">
+    <div class="label">After this module you can</div>
+    <ul>
+      <li>Explain the difference between <strong>hardware</strong> and <strong>software</strong> in one sentence</li>
+      <li>Name what the <strong>CPU, RAM, storage, and OS</strong> each do</li>
+      <li>Say why computers use <strong>1s and 0s</strong> — and read a byte yourself</li>
+    </ul>
+  </div>
+
+  <p class="big lead-accent">A computer takes in information (<strong>input</strong>), does something with it (<strong>process</strong>), and gives a result (<strong>output</strong>). That's it. Everything else is that loop, repeated billions of times per second.</p>
 
   <div class="box analogy">
     <div class="label">Think of it like</div>
-    <p style="margin:0">A kitchen. <strong>Input</strong> = ingredients you bring in. <strong>Process</strong> = the chef cooking by following a recipe. <strong>Output</strong> = the finished dish. The computer is the kitchen; the recipe is the software; the chef and equipment are the hardware.</p>
+    <p style="margin:0">A kitchen. <strong>Input</strong> = ingredients coming in. <strong>Process</strong> = the chef following a recipe. <strong>Output</strong> = the finished dish. The kitchen is the hardware; the recipe is the software. You're about to learn recipe-writing.</p>
   </div>
 
   <h2>Hardware vs Software</h2>
-  <p>This is the single most important distinction to lock in first. Everything you'll learn sits on top of it.</p>
+  <p>This is the single most important distinction to lock in first. Everything you'll ever build sits on top of it.</p>
 
   <div class="vs">
     <div class="side a">
@@ -72,8 +86,8 @@
   </div>
 
   <h2>Why Everything Is 1s and 0s</h2>
-  <p>Computers run on electricity, and electricity has two easy states: <strong>on</strong> or <strong>off</strong>. We write those as <strong>1</strong> and <strong>0</strong>. That's <strong>binary</strong>. Every photo, song, and website is ultimately just huge patterns of on/off switches. One switch = one <strong>bit</strong>. Eight bits = one <strong>byte</strong>.</p>
-  <p>You don't need to do binary math to be a web developer — but seeing it click once removes all the mystery.</p>
+  <p>Computers run on electricity, and electricity has two easy states: <strong>on</strong> or <strong>off</strong>. We write those as <strong>1</strong> and <strong>0</strong>. That's <strong>binary</strong>. Every photo, song, and website is ultimately a huge pattern of on/off switches. One switch = one <strong>bit</strong>. Eight bits = one <strong>byte</strong>.</p>
+  <p>You'll never need binary math as a web developer — but seeing it click once removes all the mystery.</p>
 
   <div class="demo">
     <div class="demo-label">Try it — type a number, watch it become binary</div>
@@ -87,6 +101,26 @@
     <p style="margin:0">When you "open an app," the OS pulls its instructions from <strong>storage</strong> into <strong>RAM</strong>, and the <strong>CPU</strong> starts running them — reading and flipping billions of 1s and 0s. Web development means writing the instructions that eventually become those 1s and 0s.</p>
   </div>
 
+  <div class="quiz" id="quiz1"></div>
+
+  <div class="mission">
+    <div class="m-head"><span class="badge">Mission 01</span><h3>Know your own machine</h3></div>
+    <p>No code yet — first, meet the computer you'll be building on. Tick each step as you do it.</p>
+    <div id="mission1"></div>
+  </div>
+
+  <div class="recap">
+    <div class="label">TL;DR — carry these forward</div>
+    <ul>
+      <li><strong>Hardware</strong> = the physical machine · <strong>software</strong> = the instructions it follows</li>
+      <li><strong>CPU</strong> thinks · <strong>RAM</strong> = fast temporary desk · <strong>storage</strong> = permanent cabinet · <strong>OS</strong> = the manager</li>
+      <li>Everything digital is <strong>binary</strong> — patterns of on/off switches (bits; 8 bits = 1 byte)</li>
+      <li>You are learning to write software: instructions the CPU will eventually run</li>
+    </ul>
+  </div>
+
+  <div class="complete-bar"></div>
+
 </div>
 
 <div class="narrow"><div class="pager">
@@ -94,7 +128,9 @@
   <a class="next" href="module-2.html"><div class="dir">Next up →</div><div class="name">02 · The Network</div></a>
 </div></div>
 
+<script src="app.js"></script>
 <script>
+// binary toy
 const numIn=document.getElementById('numIn'),bits=document.getElementById('bits'),hint=document.getElementById('bitHint');
 function render(n){
   bits.innerHTML='';
@@ -112,9 +148,28 @@ numIn.addEventListener('input',e=>{
   hint.textContent=`${v} in binary = ${(v>>>0).toString(2).padStart(8,'0')}`;
 });
 render(0);
-// scroll reveal
-const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
-document.querySelectorAll('.box,.vs,.cards,.demo').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+makeQuiz('quiz1',[
+  {q:'Your phone runs out of battery mid-game and everything you hadn\'t saved is gone. Which part just got wiped?',
+   opts:['Storage (SSD)','RAM','The CPU','The operating system'],a:1,
+   why:'RAM is the fast <strong>temporary</strong> workspace — it needs power to hold anything. Storage keeps data even when the power dies.'},
+  {q:'Which of these is software?',
+   opts:['The keyboard','The wifi chip','The operating system','The SSD'],a:2,
+   why:'The OS is instructions, not a physical part — the master program managing everything else. The rest you can physically touch.'},
+  {q:'How many different values can a single bit hold?',
+   opts:['2','8','10','256'],a:0,
+   why:'One bit = one on/off switch = 2 values (0 or 1). Eight of them together (a byte) give 2⁸ = 256 combinations — which is why the toy above stops at 255.'}
+]);
+
+makeMission('mission1','m1',[
+  'Open your computer\'s system info (Windows: Settings → System → About) and find your CPU speed and how much RAM you have',
+  'Check how full your storage is — and note it\'s separate from RAM',
+  'Use the binary toy above: find the number that lights up ALL eight bits',
+  'Explain hardware vs software out loud to someone (or your mirror) in under 30 seconds'
+]);
+
+initModulePage(1);
+initReveal();
 </script>
 </body>
 </html>
